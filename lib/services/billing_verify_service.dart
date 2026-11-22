@@ -43,7 +43,8 @@ class BillingVerifyService {
   }
 
   /// Минимальный интервал между сверками (часы).
-  static const int _verifyIntervalHours = 24;
+  // 22.11: было 24 часа — возврат денег мог не замечаться сутки.
+  static const int _verifyIntervalHours = 6;
 
   /// Офлайн-грейс при недоступности сервера (дни).
   static const int _offlineGraceDays = 7;
