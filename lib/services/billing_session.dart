@@ -18,6 +18,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:cryptography/cryptography.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:http/http.dart' as http;
@@ -172,6 +173,92 @@ class BillingSession {
       await _storage.delete(key: _kQueue);
     } else {
       await _storage.write(key: _kQueue, value: jsonEncode(left));
+    }
+  }
+
+  // ---- Проверка талона ----
+
+  /// Публичный ключ талонов (hex, 32 байта).
+  static const String kMandatePublicKeyHex =
+      '3aeb7079cb836825d5c245e661c50e5311561a6439412d2a26c6e4a629a9443f';
+
+  static final Ed25519 _ed25519 = Ed25519();
+  static List<int>? _pubKey;
+
+  static List<int> _hexToBytes(String hex) {
+    final out = <int>[];
+    for (var i = 0; i + 1 < hex.length; i += 2) {
+      out.add(int.parse(hex.substring(i, i + 2), radix: 16));
+    }
+    return out;
+  }
+
+  /// Проверяет подпись, срок и привязку к устройству.
+  /// Возвращает содержимое талона или null, если талон негоден.
+  Future<Map<String, dynamic>?> verifiedPayload(String? mandate) async {
+    if (mandate == null) return null;
+    final parts = mandate.split('.');
+    if (parts.length != 3 || parts[0] != 'm1') return null;
+    try {
+      final message = utf8.encode('m1.${parts[1]}');
+      final sig = base64Url.decode(base64Url.normalize(parts[2]));
+      _pubKey ??= _hexToBytes(kMandatePublicKeyHex);
+      final ok = await _ed25519.verify(
+        message,
+        signature: Signature(sig, publicKey: SimplePublicKey(_pubKey!, type: KeyPairType.ed25519)),
+      );
+      if (!ok) return null;
+      final payload = payloadOf(mandate);
+      if (payload == null) return null;
+      final exp = payload['e'];
+      if (exp is! int || exp < DateTime.now().millisecondsSinceEpoch) return null;
+      if (payload['i'] != await installId()) return null;
+      return payload;
+    } catch (e) {
+      debugPrint('[billing] талон не проверен: $e');
+      return null;
+    }
+  }
+
+  /// Сколько бесплатных миллисекунд осталось по проверенному талону.
+  /// null — талона нет или он негоден (тогда решает локальный счётчик).
+  Future<int?> freeLeftMs() async {
+    final payload = await verifiedPayload(await _storage.read(key: _kFreeMandate));
+    if (payload == null) return null;
+    final allowance = (payload['fa'] as num?)?.toInt() ?? 0;
+    final used = (payload['fu'] as num?)?.toInt() ?? 0;
+    final pending = await _pendingMs(free: true);
+    final left = allowance - used - pending;
+    return left < 0 ? 0 : left;
+  }
+
+  /// Сколько часов тарифа можно потратить офлайн: min(остаток, потолок).
+  Future<int?> transLeftMs() async {
+    final payload = await verifiedPayload(await _storage.read(key: _kTransMandate));
+    if (payload == null) return null;
+    final total = payload['ta'];
+    if (total == null) return null; // безлимит — не ограничиваем
+    final used = (payload['tu'] as num?)?.toInt() ?? 0;
+    final cap = (payload['cap'] as num?)?.toInt() ?? 0;
+    final pending = await _pendingMs(free: false);
+    final byBalance = (total as num).toInt() - used - pending;
+    final left = byBalance < cap ? byBalance : cap;
+    return left < 0 ? 0 : left;
+  }
+
+  Future<int> _pendingMs({required bool free}) async {
+    final raw = await _storage.read(key: _kQueue);
+    if (raw == null) return 0;
+    try {
+      final list = jsonDecode(raw) as List<dynamic>;
+      var sum = 0;
+      for (final item in list) {
+        final map = item as Map<String, dynamic>;
+        sum += ((free ? map['freeMs'] : map['transMs']) as num?)?.toInt() ?? 0;
+      }
+      return sum;
+    } catch (e) {
+      return 0;
     }
   }
 

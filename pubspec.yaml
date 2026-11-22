@@ -1,13 +1,13 @@
 ﻿name: dictapro
 description: DictaPro - voice recorder with AI transcription
 publish_to: 'none'
-version: 1.5.3+153
+version: 1.5.3+154
 environment:
   sdk: '>=3.5.0 <4.0.0'
 
 dependencies:
   flutter_secure_storage: ^9.2.2
-  pointycastle: ^3.9.1
+  cryptography: ^2.7.0
   http: ^1.2.0
   flutter:
     sdk: flutter

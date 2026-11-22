@@ -53,6 +53,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'ai_hours_service.dart';
 import 'billing_verify_service.dart';
+import 'billing_session.dart';
 import 'transcription_hours_service.dart';
 
 enum SubscriptionTier { none, diary, assistant, unlimited }
@@ -263,6 +264,8 @@ static const _kSubBonusApplied = 'sub_bonus_applied_v1'; // 20.10: токены,
       await BillingVerifyService.instance.init();
       // При запуске — сверка если нужна.
       await BillingVerifyService.instance.verifyAll();
+      // 22.11: талон на минуты тянем в фоне, без блокировки запуска.
+      unawaited(BillingSession.instance.refresh());
       await restore();
       // Задача 120 (Славан): старт периодического опроса отмен.
       startRenewalWatch();

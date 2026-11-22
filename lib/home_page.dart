@@ -26,6 +26,7 @@ import 'services/purchase_service.dart';
 import 'services/ai_hours_service.dart';
 import 'services/transcription_hours_service.dart';
 import 'services/usage_limit_service.dart';
+import 'services/billing_session.dart';
 import 'services/local_notify.dart';
 import 'dialogue_editor.dart';
 import 'tag_service.dart';
@@ -1636,7 +1637,11 @@ class _HomePageState extends State<HomePage>
       }
       return true;
     }
-    final ok = await UsageLimitService.instance.canTranscribe(durationMs);
+    // 22.11: сервер главнее локального счётчика. Если талон говорит, что
+    // остаток меньше нужного, отказываем — иначе переустановка обнуляет лимит.
+    final localOk = await UsageLimitService.instance.canTranscribe(durationMs);
+    final serverLeft = await BillingSession.instance.freeLeftMs();
+    final ok = localOk && (serverLeft == null || serverLeft >= durationMs);
     if (ok) return true;
     // 30.10 (Славан): купленные пакеты часов расшифровки работают и без
     // тарифа — раньше без подписки они были недоступны вовсе.
@@ -1673,6 +1678,7 @@ class _HomePageState extends State<HomePage>
       if (!TranscriptionHoursService.instance.isUnlimited) {
         await TranscriptionHoursService.instance.spend(durationMs);
       }
+      unawaited(_reportUsageToServer(transMs: durationMs));
       return;
     }
     // 30.10 (Славан): бесплатные 30 минут/день списываются ПЕРВЫМИ,
@@ -1691,6 +1697,18 @@ class _HomePageState extends State<HomePage>
     }
     // Шапка/бегущая строка перечитывают остаток сразу.
     ps.bump('ui-home_page.dart');
+    unawaited(_reportUsageToServer(
+      freeMs: fromFree * 60000,
+      transMs: restMin > 0 ? restMin * 60000 : 0,
+    ));
+  }
+
+  /// Отчёт о потраченных минутах на сервер. Ошибки не влияют на работу.
+  Future<void> _reportUsageToServer({int freeMs = 0, int transMs = 0}) async {
+    try {
+      await BillingSession.instance.enqueueUsage(freeMs: freeMs, transMs: transMs);
+      await BillingSession.instance.flush();
+    } catch (_) {}
   }
 
   /// Task 053: запись длиннее 5 часов расшифровывается часами — предупреждаем
