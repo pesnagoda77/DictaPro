@@ -593,7 +593,15 @@ static const _kSubBonusApplied = 'sub_bonus_applied_v1'; // 20.10: токены,
     final p = await SharedPreferences.getInstance();
     if (rebuild) {
       final rebuilt = _rebuildBuf.toList();
-      await p.setStringList(_kActiveSubs, rebuilt);
+      final prev = p.getStringList(_kActiveSubs) ?? [];
+      // Пустой ответ магазина не затирает прежний набор: молчание Play —
+      // не доказательство, что подписки нет. Права снимает только явный
+      // вердикт expired/refunded в BillingVerifyService.
+      if (rebuilt.isEmpty && prev.isNotEmpty) {
+        debugPrint('[purchase] restore вернул пусто — оставлен прежний набор: $prev');
+      } else {
+        await p.setStringList(_kActiveSubs, rebuilt);
+      }
       if (rebuilt.isEmpty) {
         await p.remove(_kPlayExpiry);
       } else if (_rebuildExpiry.isNotEmpty) {

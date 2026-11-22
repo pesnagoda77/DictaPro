@@ -21,6 +21,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'ai_hours_service.dart';
+import 'billing_config.dart';
 import 'purchase_service.dart';
 
 /// Результат серверной проверки покупки.
@@ -33,8 +34,7 @@ class BillingVerifyService {
 
   /// Task 090: боевой URL воркера (task 087 часть А — Краб).
   /// Был: String? workerUrl — теперь константа.
-  static const String? _workerUrl =
-      String.fromEnvironment('BILLING_API_URL', defaultValue: '');
+  static const String? _workerUrl = kBillingApiUrl;
 
   String? get workerUrl {
     final url = _workerUrl;

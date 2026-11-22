@@ -8,6 +8,8 @@
 import 'package:activation_codes/activation_codes.dart' as ac;
 import 'package:flutter/foundation.dart';
 
+import 'billing_config.dart';
+
 import 'ai_hours_service.dart';
 import 'purchase_service.dart';
 import 'session_service.dart';
@@ -37,7 +39,7 @@ class CodeActivationService {
   };
 
   /// URL сервера для промо-кодов и v1-фолбэка (task 087/104).
-  static const _serverUrl = String.fromEnvironment('BILLING_API_URL', defaultValue: '');
+  static const _serverUrl = kBillingApiUrl;
 
   late final ac.CodeBackend _backend;
   bool _ready = false;
