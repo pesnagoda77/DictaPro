@@ -168,13 +168,27 @@ class BillingVerifyService {
   /// Применить результат серверной проверки.
   Future<void> _applyServerResult(String productId, VerifyResult result) async {
     switch (result.status) {
-      case VerifyStatus.refunded:
       case VerifyStatus.expired:
-        // Сервер подтвердил: возврат или истечение — снимаем права.
+        // Истечение срока подписки — снимаем ТОЛЬКО доступ по подписке.
+        // Купленные пакеты часов не сгорают (обещано в описании и оферте),
+        // поэтому 'expired' не имеет права трогать кошелёк пакетов.
+        final expiredTier = _tierOfProduct(productId);
+        if (expiredTier != SubscriptionTier.none) {
+          await PurchaseService.instance.deactivateTierForVerify(expiredTier);
+          debugPrint('[billing-verify] $productId: подписка истекла, доступ снят');
+        } else {
+          debugPrint('[billing-verify] $productId: expired для пакета — не трогаем');
+        }
+        _pendingAck.remove(productId);
+        await _savePending();
+
+      case VerifyStatus.refunded:
+        // Возврат средств: снимаем именно возвращённый товар.
+        // Записи и расшифровки пользователя не удаляются никогда.
         await _revokeProduct(productId);
         _pendingAck.remove(productId);
         await _savePending();
-        debugPrint('[billing-verify] $productId: права сняты (${result.status})');
+        debugPrint('[billing-verify] $productId: возврат, права сняты (${result.status})');
 
       case VerifyStatus.canceledActive:
         // Отменена, но период ещё активен — держим права до expiryTime.
