@@ -1,4 +1,4 @@
-﻿name: dictapro
+name: dictapro
 description: DictaPro - voice recorder with AI transcription
 publish_to: 'none'
 version: 1.5.3+154
@@ -22,7 +22,7 @@ dependencies:
   # Task 078: sha256 для манифеста целостности моделей.
   crypto: ^3.0.3
   shared_preferences: ^2.2.3
-  permission_handler: 10.4.5
+  permission_handler: 11.4.0
   flutter_foreground_task: ^8.15.0
   intl: any
   sherpa_onnx: ^1.13.0

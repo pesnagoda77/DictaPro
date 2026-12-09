@@ -1,14 +1,6 @@
-buildscript {
-    ext.kotlin_version = '2.0.21'
-    repositories {
-        google()
-        mavenCentral()
-    }
-    dependencies {
-        classpath 'com.android.tools.build:gradle:7.3.0'
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-    }
-}
+// Task 133: legacy-buildscript (AGP 7.3.0 / kotlin 2.0.21) убран —
+// AGP 8.11.1 и kotlin 2.1.20 объявлены в settings.gradle (plugins DSL).
+// Двойной classpath смешивал AGP 7 и 8 классы и ломал flutter-gradle-plugin.
 
 allprojects {
     repositories {

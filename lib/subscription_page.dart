@@ -25,7 +25,6 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
   bool _busy = false;
   double _balanceHours = 0;
   double _transcrBalance = 0;
-  bool _transcrUnlimited = false;
   DateTime? _expiryDate;
 
   @override
@@ -74,7 +73,6 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
       setState(() {
         _balanceHours = b;
         _transcrBalance = tb;
-        _transcrUnlimited = TranscriptionHoursService.instance.isUnlimited;
         _expiryDate = exp;
       });
     }
