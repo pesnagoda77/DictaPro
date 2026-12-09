@@ -1,0 +1,16 @@
+﻿name = "billing-api"
+main = "worker.js"
+compatibility_date = "2025-10-01"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "STATE"
+id = "834b6aa46a3844a4be2431c21b850e9c"
+
+[[kv_namespaces]]
+binding = "CODES"
+id = "2152266346164a14981c337fd0c6054f"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
