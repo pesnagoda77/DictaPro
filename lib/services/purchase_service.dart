@@ -52,8 +52,6 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'ai_hours_service.dart';
-import 'billing_verify_service.dart';
-import 'billing_session.dart';
 import 'transcription_hours_service.dart';
 
 enum SubscriptionTier { none, diary, assistant, unlimited }
@@ -260,12 +258,6 @@ static const _kSubBonusApplied = 'sub_bonus_applied_v1'; // 20.10: токены,
         // Task 066: год на Android — базовый план внутри подписки, отдельных
         // товаров *_year в Play нет; запрашивать их не нужно.
         await refreshProducts();
-        // Task 087: инициализация серверной сверки (worker URL получим от Краба).
-      await BillingVerifyService.instance.init();
-      // При запуске — сверка если нужна.
-      await BillingVerifyService.instance.verifyAll();
-      // 22.11: талон на минуты тянем в фоне, без блокировки запуска.
-      unawaited(BillingSession.instance.refresh());
       await restore();
       // Задача 120 (Славан): старт периодического опроса отмен.
       startRenewalWatch();
@@ -598,8 +590,8 @@ static const _kSubBonusApplied = 'sub_bonus_applied_v1'; // 20.10: токены,
       final rebuilt = _rebuildBuf.toList();
       final prev = p.getStringList(_kActiveSubs) ?? [];
       // Пустой ответ магазина не затирает прежний набор: молчание Play —
-      // не доказательство, что подписки нет. Права снимает только явный
-      // вердикт expired/refunded в BillingVerifyService.
+      // не доказательство, что подписки нет. Серверной сверки нет (П2):
+      // права снимает restore/офлайн-грейс по локальным данным Play.
       if (rebuilt.isEmpty && prev.isNotEmpty) {
         debugPrint('[purchase] restore вернул пусто — оставлен прежний набор: $prev');
       } else {
@@ -1073,16 +1065,11 @@ static const _kSubBonusApplied = 'sub_bonus_applied_v1'; // 20.10: токены,
     return 'Ошибка покупки. Попробуйте позже.';
   }
 
-  /// Task 087: сохранить реальный purchaseToken (Play) для серверной сверки.
-  /// Токен не логируем.
-  /// Task 110: для подписок также кэшируем PurchaseDetails для plan change.
+  /// Task 110: для подписок кэшируем PurchaseDetails для plan change.
+  /// П2: серверной сверки токенов больше нет — purchaseToken никуда не
+  /// отправляется и не хранится для внешних целей.
   Future<void> _recordRealToken(PurchaseDetails purchase) async {
     try {
-      final token = purchase.verificationData.serverVerificationData;
-      if (token.isEmpty) return;
-      await BillingVerifyService.instance
-          .recordPurchaseToken(purchase.productID, token);
-      // Task 110: если это подписка — кэшируем для plan change.
       final t = _tierOfProduct(purchase.productID);
       if (t != SubscriptionTier.none) {
         _activeSubscriptionPurchases[purchase.productID] = purchase;
@@ -1123,19 +1110,6 @@ static const _kSubBonusApplied = 'sub_bonus_applied_v1'; // 20.10: токены,
     return best;
   }
 
-  /// Task 083: снять конкретный тариф (для будущего использования при
-  /// server-side валидации subscriptionsv2 — задача 080 этап 2).
-  /// Task 087: переименовано и сделано публичным для BillingVerifyService.
-  Future<void> deactivateTierForVerify(SubscriptionTier t) async {
-    final subId = tierSubscriptionId[t];
-    if (subId == null) return;
-    final p = await SharedPreferences.getInstance();
-    final set = (p.getStringList(_kActiveSubs) ?? []).toSet()..remove(subId);
-    await p.setStringList(_kActiveSubs, set.toList());
-    await _applyEffectiveTier();
-    // Task 116 (Б): возврат средств/отзыв — тот же жёсткий сброс часов.
-    await _hardResetToFree();
-  }
 
   /// Task 096: текущий срок действия кода (null — нет кода или бессрочно).
   Future<DateTime?> codeExpiryDate() async {

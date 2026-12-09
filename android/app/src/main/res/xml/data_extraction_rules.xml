@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- П2/В.2: автобэкап и перенос данных отключены. Записи и тексты
+     живут только на устройстве; правила без include = ничего не выгружается. -->
+<data-extraction-rules>
+    <cloud-backup>
+    </cloud-backup>
+    <device-transfer>
+    </device-transfer>
+</data-extraction-rules>

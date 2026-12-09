@@ -16,17 +16,14 @@ import 'subscription_page.dart';
 import 'theme/app_theme.dart';
 import 'models/transcription.dart';
 
-import 'services/stt_provider.dart';
 import 'services/gigaam_service.dart';
 import 'services/audio_convert.dart';
 import 'services/glossary_service.dart';
-import 'services/online_transcribe_service.dart';
 import 'services/keep_alive.dart';
 import 'services/purchase_service.dart';
 import 'services/ai_hours_service.dart';
 import 'services/transcription_hours_service.dart';
 import 'services/usage_limit_service.dart';
-import 'services/billing_session.dart';
 import 'services/local_notify.dart';
 import 'dialogue_editor.dart';
 import 'tag_service.dart';
@@ -821,56 +818,8 @@ class _HomePageState extends State<HomePage>
     }
   }
 
-  /// Онлайн-транскрипт (если включён и есть ключ). null -> использовать офлайн.
-  Future<String?> _onlineTranscript(String path) async {
-    try {
-      if (!await SttSettings.isEnabled()) return null;
-      final provider = SttProvider.byId(await SttSettings.providerId());
-      final key = await SttSettings.apiKey(provider.keyPrefsName);
-      if (key == null) return null;
-      if (!await SttSettings.hasConsent()) {
-        if (!mounted) return null;
-        final ok = await _showOfflineWarning(provider.title);
-        if (ok != true) return null;
-        await SttSettings.setConsent();
-      }
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text(AppStrings.t('online_recognizing', context)), duration: Duration(seconds: 2)));
-      }
-      return await OnlineTranscribeService.transcribe(path,
-          provider: provider, apiKey: key);
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text(AppStrings.tf('online_failed', context, {'e': '$e'})),
-            duration: const Duration(seconds: 4)));
-      }
-      return null;
-    }
-  }
-
-  /// Мягкое предупреждение о выходе из офлайн-режима.
-  Future<bool?> _showOfflineWarning(String providerTitle) {
-    return showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(AppStrings.t('offline_warn_title', context)),
-        content: Text(
-            AppStrings.tf('offline_warn_body', ctx, {'p': providerTitle}),
-            style: const TextStyle(fontSize: 14, height: 1.4)),
-        actions: [
-          TextButton(
-              onPressed: () => Navigator.pop(ctx, false),
-              child: Text(AppStrings.t('stay_offline', ctx))),
-          FilledButton(
-              onPressed: () => Navigator.pop(ctx, true),
-              child: Text(AppStrings.t('recognize_online', ctx))),
-        ],
-      ),
-    );
-  }
-
+  /// Онлайн-расшифровка в редакции П2 вырезана целиком (Groq/DeepSeek
+  /// уходят вместе с серверным следом) — остаётся только локальная.
   /// Офлайн-транскрибация (task 019): движок один — GigaAM v3, модель
   /// вложена в сборку. Не-WAV и не 16 кГц конвертируем нативным каналом,
   /// дальше стандартный путь (VAD + изолят) без изменений.
@@ -1637,11 +1586,9 @@ class _HomePageState extends State<HomePage>
       }
       return true;
     }
-    // 22.11: сервер главнее локального счётчика. Если талон говорит, что
-    // остаток меньше нужного, отказываем — иначе переустановка обнуляет лимит.
-    final localOk = await UsageLimitService.instance.canTranscribe(durationMs);
-    final serverLeft = await BillingSession.instance.freeLeftMs();
-    final ok = localOk && (serverLeft == null || serverLeft >= durationMs);
+    // П2: лимит решает только локальный счётчик (серверные талоны
+    // /session уходят вместе с серверным следом).
+    final ok = await UsageLimitService.instance.canTranscribe(durationMs);
     if (ok) return true;
     // 30.10 (Славан): купленные пакеты часов расшифровки работают и без
     // тарифа — раньше без подписки они были недоступны вовсе.
@@ -1678,7 +1625,6 @@ class _HomePageState extends State<HomePage>
       if (!TranscriptionHoursService.instance.isUnlimited) {
         await TranscriptionHoursService.instance.spend(durationMs);
       }
-      unawaited(_reportUsageToServer(transMs: durationMs));
       return;
     }
     // 30.10 (Славан): бесплатные 30 минут/день списываются ПЕРВЫМИ,
@@ -1697,18 +1643,6 @@ class _HomePageState extends State<HomePage>
     }
     // Шапка/бегущая строка перечитывают остаток сразу.
     ps.bump('ui-home_page.dart');
-    unawaited(_reportUsageToServer(
-      freeMs: fromFree * 60000,
-      transMs: restMin > 0 ? restMin * 60000 : 0,
-    ));
-  }
-
-  /// Отчёт о потраченных минутах на сервер. Ошибки не влияют на работу.
-  Future<void> _reportUsageToServer({int freeMs = 0, int transMs = 0}) async {
-    try {
-      await BillingSession.instance.enqueueUsage(freeMs: freeMs, transMs: transMs);
-      await BillingSession.instance.flush();
-    } catch (_) {}
   }
 
   /// Task 053: запись длиннее 5 часов расшифровывается часами — предупреждаем
@@ -1806,19 +1740,14 @@ class _HomePageState extends State<HomePage>
     PurchaseService.trace('transcribe start $filePath');
 
     try {
-      final onlineText = await _onlineTranscript(filePath);
-      final result = onlineText == null
-          ? await _transcribeOffline(filePath,
-              resumeFromPartial: resumeFromPartial, asrLang: asrLang,
-              hotwords: HotwordsStorage.parse(rec.hotwords ?? ''))
-          : null;
+      final result = await _transcribeOffline(filePath,
+          resumeFromPartial: resumeFromPartial, asrLang: asrLang,
+          hotwords: HotwordsStorage.parse(rec.hotwords ?? ''));
 
-      final punctuatedText = onlineText ?? result!.fullText;
+      final punctuatedText = result.fullText;
 
       rec.transcription = punctuatedText;
-      rec.segments = result != null
-          ? result.segments.map((s) => s.toMap()).toList()
-          : null;
+      rec.segments = result.segments.map((s) => s.toMap()).toList();
       rec.tags = TagService.extractTags(punctuatedText);
       // Сохраняем распознанный текст ДО сборки итогов: даже если следующий шаг
       // упадёт или пользователь уйдёт из диалога — результат уже на диске.

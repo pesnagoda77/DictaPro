@@ -1,11 +1,9 @@
 // Task 065/066/068: экран «Подписка» — 3 тарифа (Месяц/Год) + пакеты ИИ-часов.
 // Логика покупок из PurchaseService (066), оформление — дизайн V3 (068).
-import 'package:activation_codes/activation_codes.dart' as ac;
 import 'package:flutter/material.dart';
 
 import 'app_strings.dart';
 import 'services/ai_hours_service.dart';
-import 'services/code_activation_service.dart';
 import 'services/purchase_service.dart';
 import 'services/transcription_hours_service.dart';
 import 'services/usage_limit_service.dart';
@@ -168,70 +166,6 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
     );
   }
 
-  // Task 089: активация кодов через единый модуль activation_codes.
-  Future<void> _promo() async {
-    if (!CodeActivationService.instance.isReady) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Активация кодов недоступна — нет ключа')),
-      );
-      return;
-    }
-
-    final result = await showDialog<ac.CodeResult>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(AppStrings.t('sub_promo_title', context)),
-        content: SizedBox(
-          width: double.maxFinite,
-          child: ac.ActivationCodeField(
-            onRedeem: (code) async {
-              var r = await CodeActivationService.instance.redeem(code);
-              // Task 104: v1-код без HMAC-ключа → needsOnline.
-              // Направляем на сервер через /session.
-              if (!r.ok && r.error == ac.CodeError.needsOnline) {
-                r = await CodeActivationService.instance.redeemOnline(code);
-              }
-              if (r.ok) {
-                await CodeActivationService.instance.applyCodeResult(r, rawCode: code);
-              }
-              return r;
-            },
-            accentColor: DictaTokens.of(context).mint,
-            hintText: 'DICTA-...',
-            messages: {
-              ac.CodeError.needsOnline: 'Требуется интернет для проверки кода',
-            },
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: Text(AppStrings.t('long_transcribe_cancel', context)),
-          ),
-        ],
-      ),
-    );
-
-    if (result != null && result.ok && mounted) {
-      await _refreshBalance();
-      final typeKey = result.typeKey ?? '';
-      final tier = CodeActivationService.instance.tierOfTypeKey(typeKey);
-      final pack = CodeActivationService.instance.packOfTypeKey(typeKey);
-      String msg;
-      if (tier != SubscriptionTier.none) {
-        msg = 'Код активирован: тариф ${_tierName(context, tier)}'
-            '${result.expiresAt != null ? ' до ${_fmtDate(result.expiresAt!)}' : ''}';
-      } else if (pack != null) {
-        msg = 'Код активирован: +${pack.toStringAsFixed(0)} ч ИИ';
-      } else {
-        msg = 'Код активирован!';
-      }
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(msg), duration: const Duration(seconds: 4)),
-      );
-    }
-  }
-
   String _fmtDate(DateTime d) => '${d.day.toString().padLeft(2, '0')}.${d.month.toString().padLeft(2, '0')}.${d.year}';
 
   @override
@@ -311,18 +245,23 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                                 ),
                               );
                             }
-                            return TextButton(
-                              onPressed: _busy ? null : _restore,
-                              child: Text(AppStrings.t('sub_restore', context),
-                                  style: TextStyle(color: DictaTokens.of(context).mint)),
+                            return Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                TextButton(
+                                  onPressed: _busy ? null : _restore,
+                                  child: Text(AppStrings.t('sub_restore', context),
+                                      style: TextStyle(color: DictaTokens.of(context).mint)),
+                                ),
+                                Text('·', style: TextStyle(color: DictaTokens.of(context).ink3)),
+                                TextButton(
+                                  onPressed: _busy ? null : () => _showTerms(context),
+                                  child: Text(AppStrings.t('sub_terms_link', context),
+                                      style: TextStyle(color: DictaTokens.of(context).mint)),
+                                ),
+                              ],
                             );
                           },
-                        ),
-                        Text('·', style: TextStyle(color: DictaTokens.of(context).ink3)),
-                        TextButton(
-                          onPressed: _busy ? null : _promo,
-                          child: Text(AppStrings.t('sub_promo', context),
-                              style: TextStyle(color: DictaTokens.of(context).mint)),
                         ),
                       ],
                     ),
@@ -334,6 +273,26 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
         ),
       ),
     ),
+    );
+  }
+
+  // П2/Д.10: условия покупок и возврат — обязательная ссылка у покупки.
+  void _showTerms(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(AppStrings.t('sub_terms_title', context)),
+        content: Text(
+          AppStrings.t('sub_terms_body', context),
+          style: const TextStyle(fontSize: 13.5, height: 1.45),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
     );
   }
 

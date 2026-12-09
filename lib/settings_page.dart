@@ -98,7 +98,7 @@ class _SettingsPageState extends State<SettingsPage> {
 
   // Task 109: выбор провайдера и ввод клиентских ключей удалены из UI
   // (решение владельца: онлайн-расшифровка не делается, ключи не выдаются).
-  // Сервисный слой (SttProvider/SttSettings/OnlineTranscribeService) сохранён
+  // П2: онлайн-расшифровка (SttProvider/OnlineTranscribeService) вырезана
   // для будущего серверного шлюза.
 
   String get _asrLangTitle => switch (_asrLang) {

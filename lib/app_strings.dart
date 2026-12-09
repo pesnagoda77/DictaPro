@@ -60,76 +60,7 @@ class AppStrings {
       'de': 'Zusammenfassung lokal',
       'it': 'Riepilogo locale',
     },
-    'summary_online_btn': {
-      'ru': 'Итоги онлайн', 'es': 'Resumen online', 'fr': 'Résumé en ligne',
-      'en': 'Online summary',
-      'de': 'Zusammenfassung online',
-      'it': 'Riepilogo online',
-    },
-    'online_summary_warning_title': {
-      'ru': 'Отправить на сервер?', 'es': '¿Enviar al servidor?', 'fr': 'Envoyer au serveur ?',
-      'en': 'Send to server?',
-      'de': 'An den Server senden?',
-      'it': 'Inviare al server?',
-    },
-    'online_summary_warning_body': {
-      'ru': 'Функцию запускаете вы сами. Текст записи уйдёт на наш сервер для обработки и вернётся итогами. Локальные итоги работают без интернета и без отправки данных. Продолжить?', 'es': 'Inicias tú mismo esta función. El texto de la grabación se enviará a nuestro servidor para su procesamiento y volverá en forma de resumen. Los resúmenes locales funcionan sin internet y sin enviar datos. ¿Continuar?', 'fr': 'Vous lancez cette fonction vous-même. Le texte de l\'enregistrement sera envoyé à notre serveur pour traitement et renvoyé sous forme de résumés. Les résumés locaux fonctionnent hors ligne, sans envoi de données. Continuer ?',
-      'en': 'You run this feature yourself. The recording text will be sent to our server for processing and come back as summaries. On-device summaries work offline without sending any data. Continue?',
-      'de': 'Sie starten diese Funktion selbst. Der Aufnahmetext wird zur Verarbeitung an unseren Server gesendet und als Zusammenfassung zurückgesendet. Lokale Zusammenfassungen funktionieren offline ohne Datenversand. Fortfahren?',
-      'it': 'Avvii tu questa funzione. Il testo della registrazione verrà inviato al nostro server per l\'elaborazione e restituito come riepilogo. I riepiloghi locali funzionano offline senza invio di dati. Continuare?',
-    },
-    'online_summary_cancel': {
-      'ru': 'Отмена', 'es': 'Cancelar', 'fr': 'Annuler', 'en': 'Cancel', 'de': 'Abbrechen', 'it': 'Annulla',
-    },
-    'online_summary_send': {
-      'ru': 'Отправить', 'es': 'Enviar', 'fr': 'Envoyer', 'en': 'Send', 'de': 'Senden', 'it': 'Invia',
-    },
-    'online_summary_stage': {
-      'ru': 'Итоги на сервере…', 'es': 'Resumen en el servidor…', 'fr': 'Résumé sur le serveur…',
-      'en': 'Summarizing on server…',
-      'de': 'Zusammenfassung auf dem Server…',
-      'it': 'Riepilogo sul server…',
-    },
-    'online_summary_title': {
-      'ru': 'Итоги (онлайн)', 'es': 'Resumen (online)', 'fr': 'Résumé (en ligne)',
-      'en': 'Summary (online)',
-      'de': 'Zusammenfassung (online)',
-      'it': 'Riepilogo (online)',
-    },
-    'online_summary_failed': {
-      'ru': 'Не удалось получить итоги. Проверьте интернет и попробуйте позже.', 'es': 'No se pudo obtener el resumen. Comprueba la conexión a internet e inténtalo más tarde.', 'fr': 'Impossible d\'obtenir le résumé. Vérifiez votre connexion et réessayez plus tard.',
-      'en': 'Could not get summaries. Check your internet and try again.',
-      'de': 'Zusammenfassung fehlgeschlagen. Internet prüfen und erneut versuchen.',
-      'it': 'Impossibile ottenere il riepilogo. Controlla internet e riprova.',
-    },
-    'online_summary_no_hours': {
-      'ru': 'ИИ-часы закончились. Продлите подписку или докупите пакет часов.', 'es': 'Se han agotado las horas de IA. Renueva la suscripción o compra un paquete de horas.', 'fr': 'Les heures IA sont épuisées. Renouvelez votre abonnement ou achetez un pack d\'heures.',
-      'en': 'AI hours are used up. Renew your subscription or buy an hours pack.',
-      'de': 'KI-Stunden sind aufgebraucht. Abo verlängern oder Stundenpaket kaufen.',
-      'it': 'Ore AI esaurite. Rinnova l\'abbonamento o acquista un pacchetto di ore.',
-    },
     // Task 116 П.6: отказ с реальными цифрами вместо абстрактного «0.0 часов».
-    'online_summary_no_hours_detail': {
-      'ru': 'Не хватает ИИ-часов: есть {h} ч, нужно ~{n} ч. Докупите пакет или оформите тариф.', 'es': 'Faltan horas de IA: tienes {h} h, necesitas ~{n} h. Compra un paquete o suscripción.', 'fr': 'Heures IA insuffisantes : {h} h disponibles, ~{n} h nécessaires. Achetez un pack ou un abonnement.',
-      'en': 'Not enough AI hours: you have {h} h, need ~{n} h. Buy a pack or subscribe.',
-      'de': 'Zu wenig KI-Stunden: du hast {h} h, brauchst ~{n} h. Kaufe ein Paket oder ein Abo.',
-      'it': 'Ore AI insufficienti: hai {h} h, servono ~{n} h. Compra un pacchetto o un abbonamento.',
-    },
-    'online_summary_from_cache': {
-      'ru': 'Взято из кэша — бесплатно.', 'es': 'Desde la caché — gratis.', 'fr': 'Servi depuis le cache — gratuit.',
-      'en': 'Served from cache — free.',
-      'de': 'Aus dem Cache — kostenlos.',
-      'it': 'Dal cache — gratis.',
-    },
-    'online_summary_spent': {
-      'ru': 'Списано {h} ИИ-ч.', 'es': 'Descontadas {h} h de IA.', 'fr': '{h} h IA débitées.',
-      'en': 'Charged {h} AI hours.',
-      'de': '{h} KI-Stunden abgebucht.',
-      'it': 'Addebitate {h} ore AI.',
-    },
-    'online_summary_refresh': {
-      'ru': 'Обновить', 'es': 'Actualizar', 'fr': 'Actualiser', 'en': 'Refresh', 'de': 'Aktualisieren', 'it': 'Aggiorna',
-    },
     // Task 113: мягкий экран «Лимит исчерпан» — объясняем, а не давим.
     // {n} — дневной лимит минут, {u} — уже использовано сегодня.
     'limit_left_title': {
@@ -837,36 +768,6 @@ class AppStrings {
       'ru': 'Создание PDF...', 'es': 'Creando PDF...', 'fr': 'Création du PDF...', 'en': 'Creating PDF...',
       'de': 'PDF wird erstellt...', 'it': 'Creazione PDF...',
     },
-    'online_recognizing': {
-      'ru': 'Онлайн-распознавание…', 'es': 'Reconocimiento online…', 'fr': 'Reconnaissance en ligne…', 'en': 'Online recognition…',
-      'de': 'Online-Erkennung…', 'it': 'Riconoscimento online…',
-    },
-    'online_failed': {
-      'ru': 'Онлайн не удался, остаёмся офлайн: {e}', 'es': 'El modo online falló, seguimos offline: {e}', 'fr': 'Échec du mode en ligne, on reste hors ligne : {e}',
-      'en': 'Online failed, staying offline: {e}',
-      'de': 'Online fehlgeschlagen, bleibe offline: {e}',
-      'it': 'Online non riuscito, resto offline: {e}',
-    },
-    'offline_warn_title': {
-      'ru': 'Вы выходите из офлайн-режима', 'es': 'Vas a salir del modo offline', 'fr': 'Vous quittez le mode hors ligne',
-      'en': 'You are leaving offline mode',
-      'de': 'Sie verlassen den Offline-Modus',
-      'it': 'Stai uscendo dalla modalità offline',
-    },
-    'offline_warn_body': {
-      'ru': 'Обычно все записи остаются только на этом устройстве. Для точного распознавания звук этой записи будет отправлен на сервер ({p}). Больше ничего не передаётся.', 'es': 'Normalmente todas las grabaciones se quedan solo en este dispositivo. Para un reconocimiento preciso, el audio de esta grabación se enviará al servidor ({p}). No se transmite nada más.', 'fr': 'D\'habitude, tous les enregistrements restent uniquement sur cet appareil. Pour une reconnaissance précise, l\'audio de cet enregistrement sera envoyé au serveur ({p}). Rien d\'autre n\'est transmis.',
-      'en': 'Usually all recordings stay on this device only. For accurate recognition, this recording\'s audio will be sent to the server ({p}). Nothing else is transmitted.',
-      'de': 'Normalerweise bleiben alle Aufnahmen nur auf diesem Gerät. Für eine genaue Erkennung wird der Ton dieser Aufnahme an den Server gesendet ({p}). Es wird nichts weiter übertragen.',
-      'it': 'Di solito tutte le registrazioni restano solo su questo dispositivo. Per un riconoscimento accurato, l\'audio di questa registrazione verrà inviato al server ({p}). Non viene trasmesso altro.',
-    },
-    'stay_offline': {
-      'ru': 'Остаться офлайн', 'es': 'Seguir offline', 'fr': 'Rester hors ligne', 'en': 'Stay offline',
-      'de': 'Offline bleiben', 'it': 'Rimani offline',
-    },
-    'recognize_online': {
-      'ru': 'Распознать онлайн', 'es': 'Reconocer online', 'fr': 'Reconnaître en ligne', 'en': 'Recognize online',
-      'de': 'Online erkennen', 'it': 'Riconosci online',
-    },
     'unfinished_title': {
       'ru': 'Незавершённая расшифровка', 'es': 'Transcripción sin terminar', 'fr': 'Transcription inachevée', 'en': 'Unfinished transcription',
       'de': 'Unvollständige Transkription', 'it': 'Trascrizione incompleta',
@@ -1142,16 +1043,6 @@ class AppStrings {
       'en': 'Accurate offline recognition model runs locally. No internet needed, files never leave your phone.',
       'de': 'Das genaue Offline-Erkennungsmodell arbeitet lokal. Kein Internet nötig, Dateien verlassen das Handy nie.',
       'it': 'Il modello preciso di riconoscimento funziona offline. Nessun internet, i file non lasciano il telefono.',
-    },
-    'online_transcribe': {
-      'ru': 'Онлайн-расшифровка', 'es': 'Transcripción online', 'fr': 'Transcription en ligne', 'en': 'Online transcription',
-      'de': 'Online-Transkription', 'it': 'Trascrizione online',
-    },
-    'online_transcribe_sub': {
-      'ru': 'Точнее локальной модели, но звук уходит на сервер провайдера', 'es': 'Más precisa que el modelo local, pero el audio se envía al servidor del proveedor', 'fr': 'Plus précis que le modèle local, mais l\'audio est envoyé au serveur du fournisseur',
-      'en': 'More accurate than the local model, but audio goes to the provider\'s server',
-      'de': 'Genauer als das lokale Modell, aber Ton geht an den Server des Anbieters',
-      'it': 'Più accurata del modello locale, ma l\'audio va al server del provider',
     },
     'provider': {
       'ru': 'Провайдер', 'es': 'Proveedor', 'fr': 'Fournisseur', 'en': 'Provider', 'de': 'Anbieter', 'it': 'Provider',
@@ -1577,10 +1468,6 @@ class AppStrings {
       'ru': 'Онлайн', 'es': 'Online', 'fr': 'En ligne', 'en': 'Online',
       'de': 'Online', 'it': 'Online',
     },
-    'summary_mode_online_sub': {
-      'ru': 'точнее · ИИ-часы', 'es': 'más preciso · horas de IA', 'fr': 'plus précis · heures IA', 'en': 'smarter · AI hours',
-      'de': 'genauer · KI-Stunden', 'it': 'più preciso · ore AI',
-    },
     'summary_block_deal': {
       'ru': 'О ЧЁМ ДОГОВОРИЛИСЬ', 'es': 'LO QUE SE ACORDÓ', 'fr': 'CE QUI A ÉTÉ CONVENU', 'en': 'WHAT WAS AGREED',
       'de': 'WAS VEREINBART WURDE', 'it': 'COSA È STATO CONCORDATO',
@@ -1598,12 +1485,6 @@ class AppStrings {
       'en': 'Online summaries run on the server against AI hours and are cached: showing them again is free. On-device summaries work without internet.',
       'de': 'Online-Zusammenfassungen laufen auf dem Server für KI-Stunden und werden gecacht: erneutes Anzeigen ist kostenlos. Lokale Zusammenfassungen funktionieren ohne Internet.',
       'it': 'I riepiloghi online vengono elaborati sul server in cambio di ore AI e sono memorizzati in cache: rivederli è gratuito. I riepiloghi locali funzionano senza internet.',
-    },
-    'online_summary_not_yet': {
-      'ru': 'Онлайн-итоги ещё не собраны. Нажмите «Обновить», чтобы запросить их.', 'es': 'Los resúmenes online aún no están listos. Pulsa «Actualizar» para solicitarlos.', 'fr': 'Les résumés en ligne ne sont pas encore prêts. Appuyez sur « Actualiser » pour les demander.',
-      'en': 'Online summaries are not ready yet. Tap "Refresh" to request them.',
-      'de': 'Online-Zusammenfassungen fehlen noch. Tippen Sie auf „Aktualisieren“, um sie anzufordern.',
-      'it': 'I riepiloghi online non sono ancora pronti. Tocca "Aggiorna" per richiederli.',
     },
     'summary_full_text': {
       'ru': 'Полный текст', 'es': 'Texto completo', 'fr': 'Texte complet', 'en': 'Full text',
@@ -1755,8 +1636,8 @@ class AppStrings {
       'fr': 'DictaPro transforme la parole en texte directement sur votre téléphone. Enregistrement, transcription, recherche et résumés sont calculés sur l\'appareil ; le modèle de reconnaissance est intégré à l\'application.', 'es': 'DictaPro convierte la voz en texto directamente en tu teléfono. La grabación, la transcripción, la búsqueda y los resúmenes se procesan en el dispositivo; el modelo de reconocimiento va dentro de la aplicación.', 'it': 'DictaPro trasforma la voce in testo direttamente sul telefono. Registrazione, trascrizione, ricerca e riepiloghi sono elaborati sul dispositivo; il modello di riconoscimento è integrato nell\'app.',
     },
     'about_p2': {
-      'ru': 'Расшифровка и итоги работают офлайн: всё распознаётся прямо на телефоне, записи никуда не отправляются. Онлайн-итоги — по решению владельца, в составе платных пакетов с ИИ-часами.', 'en': 'Transcription and summaries work offline: everything is recognized right on the phone, recordings are never uploaded. Online summaries are optional, part of the paid packages with AI hours.', 'de': 'Transkription und Zusammenfassungen funktionieren offline: alles wird direkt auf dem Telefon erkannt, Aufnahmen werden nie hochgeladen. Online-Zusammenfassungen sind optional und Teil der kostenpflichtigen Pakete mit KI-Stunden.',
-      'fr': 'La transcription et les résumés fonctionnent hors ligne : tout est reconnu directement sur le téléphone, les enregistrements ne sont jamais envoyés. Les résumés en ligne sont optionnels, inclus dans les forfaits payants avec heures d\'IA.', 'es': 'La transcripción y los resúmenes funcionan sin conexión: todo se reconoce en el propio teléfono, las grabaciones nunca se envían. Los resúmenes online son opcionales, forman parte de los paquetes de pago con horas de IA.', 'it': 'Trascrizione e riepiloghi funzionano offline: tutto viene riconosciuto direttamente sul telefono, le registrazioni non vengono mai inviate. I riepiloghi online sono opzionali, inclusi nei pacchetti a pagamento con ore di IA.',
+      'ru': 'Расшифровка и итоги работают офлайн: всё распознаётся прямо на телефоне, записи никуда не отправляются.', 'en': 'Transcription and summaries work offline: everything is recognized right on the phone; recordings are never uploaded.', 'de': 'Transkription und Zusammenfassungen funktionieren offline: alles wird direkt auf dem Telefon erkannt; Aufnahmen werden nie hochgeladen.',
+      'fr': 'La transcription et les résumés fonctionnent hors ligne : tout est reconnu sur le téléphone ; les enregistrements ne sont jamais envoyés.', 'es': 'La transcripción y los resúmenes funcionan sin conexión: todo se reconoce en el propio teléfono; las grabaciones nunca se envían.', 'it': 'Trascrizione e riepiloghi funzionano offline: tutto viene riconosciuto direttamente sul telefono; le registrazioni non vengono mai caricate.',
     },
     'about_licenses_title': {
       'ru': 'Лицензии', 'en': 'Licenses', 'de': 'Lizenzen',
@@ -1773,6 +1654,26 @@ class AppStrings {
     'about_privacy_body': {
       'ru': 'Рекламы нет, рекламный идентификатор не используется, аккаунт не нужен. Удаление записей и всех данных — средствами приложения или системы.', 'en': 'No ads, no advertising ID, no account needed. Recordings and all data can be deleted via the app or the system.', 'de': 'Keine Werbung, keine Werbe-ID, kein Konto nötig. Aufnahmen und alle Daten lassen sich über die App oder das System löschen.',
       'fr': 'Pas de publicité, pas d\'identifiant publicitaire, pas de compte. Les enregistrements et toutes les données se suppriment via l\'application ou le système.', 'es': 'Sin anuncios, sin identificador publicitario, sin cuenta. Las grabaciones y todos los datos se borran desde la aplicación o el sistema.', 'it': 'Niente pubblicità, nessun identificatore pubblicitario, nessun account. Registrazioni e dati si eliminano dall\'app o dal sistema.',
+    },
+    'about_disclaimer_title': {
+      'ru': 'Важно', 'en': 'Important', 'de': 'Wichtig',
+      'fr': 'Important', 'es': 'Importante', 'it': 'Importante',
+    },
+    'about_disclaimer_body': {
+      'ru': 'Автоматическое распознавание речи не гарантирует стопроцентную точность. Важные факты, имена, цифры и цитаты сверяйте с оригинальной записью.', 'en': 'Automatic speech recognition is not guaranteed to be perfectly accurate. Verify important facts, names, numbers and quotes against the original recording.', 'de': 'Die automatische Spracherkennung ist nicht garantiert fehlerfrei. Wichtige Fakten, Namen, Zahlen und Zitate bitte an der Originalaufnahme prüfen.',
+      'fr': 'La reconnaissance vocale automatique n\'est pas garantie à 100 %. Vérifiez les faits importants, noms, chiffres et citations avec l\'enregistrement original.', 'es': 'El reconocimiento automático de voz no garantiza una precisión del cien por cien. Verifica los datos importantes, nombres, cifras y citas con la grabación original.', 'it': 'Il riconoscimento vocale automatico non garantisce la massima precisione. Verifica fatti importanti, nomi, numeri e citazioni con la registrazione originale.',
+    },
+    'sub_terms_link': {
+      'ru': 'Условия и возврат', 'en': 'Terms & refunds', 'de': 'Bedingungen & Erstattung',
+      'fr': 'Conditions et remboursement', 'es': 'Condiciones y reembolso', 'it': 'Condizioni e rimborsi',
+    },
+    'sub_terms_title': {
+      'ru': 'Условия покупок и возврат', 'en': 'Purchase terms & refunds', 'de': 'Kaufbedingungen & Erstattung',
+      'fr': 'Conditions d\'achat et remboursement', 'es': 'Condiciones de compra y reembolso', 'it': 'Condizioni d\'acquisto e rimborsi',
+    },
+    'sub_terms_body': {
+      'ru': 'Подписки автоматически продлеваются по цене выбранного периода. Отмена автопродления — в Google Play («Платежи и подписки»); доступ сохраняется до конца оплаченного периода.\nПолная версия и пакеты часов — разовые покупки. Возврат средств оформляется по правилам магазина приложений.\nРаспознавание и итоги работают на устройстве; после покупки функции доступны без дополнительной активации.', 'en': 'Subscriptions renew automatically at the price of the selected period. To cancel auto-renewal, use Google Play («Payments & subscriptions»); access remains until the end of the paid period.\nThe full version and hour packs are one-time purchases. Refunds are handled under the app store rules.\nRecognition and summaries run on the device; purchased features need no extra activation.', 'de': 'Abos verlängern sich automatisch zum Preis des gewählten Zeitraums. Die Kündigung erfolgt über Google Play („Zahlungen und Abos“); der Zugang bleibt bis zum Ende des bezahlten Zeitraums.\nVollversion und Stundenpakete sind Einmalkäufe. Erstattungen richten sich nach den Regeln des App-Stores.\nErkennung und Zusammenfassungen laufen auf dem Gerät; gekaufte Funktionen brauchen keine zusätzliche Aktivierung.',
+      'fr': 'Les abonnements se renouvellent automatiquement au prix de la période choisie. Pour annuler le renouvellement, utilisez Google Play (« Paiements et abonnements ») ; l\'accès reste actif jusqu\'à la fin de la période payée.\nLa version complète et les packs d\'heures sont des achats uniques. Les remboursements suivent les règles de la boutique d\'applications.\nLa reconnaissance et les résumés fonctionnent sur l\'appareil ; les fonctions achetées ne demandent aucune activation supplémentaire.', 'es': 'Las suscripciones se renuevan automáticamente al precio del periodo elegido. Para cancelar la renovación, usa Google Play («Pagos y suscripciones»); el acceso se mantiene hasta el final del periodo pagado.\nLa versión completa y los paquetes de horas son compras únicas. Los reembolsos se rigen por las normas de la tienda de aplicaciones.\nEl reconocimiento y los resúmenes funcionan en el dispositivo; las funciones compradas no necesitan activación adicional.', 'it': 'Gli abbonamenti si rinnovano automaticamente al prezzo del periodo scelto. Per annullare il rinnovo, usa Google Play («Pagamenti e abbonamenti»); l\'accesso resta fino alla fine del periodo pagato.\nLa versione completa e i pacchetti di ore sono acquisti una tantum. I rimborsi seguono le regole dello store.\nRiconoscimento e riepiloghi funzionano sul dispositivo; le funzioni acquistate non richiedono attivazione aggiuntiva.',
     },
     'share_folder_row_sub': {
       'ru': 'тексты и временные файлы для проверки', 'en': 'texts and temp files for review', 'de': 'Texte und temporäre Dateien zur Prüfung',
