@@ -1,4 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     package="com.dictapro.app">
     
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
@@ -10,8 +11,19 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <!-- Task 134: плагин flutter_foreground_task подмешивает RECEIVE_BOOT_COMPLETED
+         и RebootReceiver (BOOT_COMPLETED) через manifest-merge — гасим оба маркерами
+         tools:node="remove". Автозапуск после перезагрузки не нужен (Android 14+ всё
+         равно не поднимет микрофон из boot-receiver). -->
+    <uses-permission
+        android:name="android.permission.RECEIVE_BOOT_COMPLETED"
+        tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
@@ -47,6 +59,10 @@
             </intent-filter>
         </activity>
         
+
+        <receiver
+            android:name="com.pravera.flutter_foreground_task.service.RebootReceiver"
+            tools:node="remove" />
 
         <service
             android:name="com.pravera.flutter_foreground_task.service.ForegroundService"

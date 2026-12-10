@@ -1,7 +1,7 @@
 name: dictapro
 description: DictaPro - voice recorder with AI transcription
 publish_to: 'none'
-version: 1.5.3+154
+version: 2.0.0+155
 environment:
   sdk: '>=3.5.0 <4.0.0'
 
@@ -56,8 +56,9 @@ flutter:
     - assets/models/gigaam_v3_punct/
     # Мультиязычная модель Whisper (EN/DE) — тоже в base (task 108).
     - assets/models/whisper-small/
-    # Task 109: тексты лицензий сторонних компонентов (обязательны в дистрибутиве;
-    # в UI не показываются — пункт «Лицензии» убран).
+    # Тексты лицензий сторонних компонентов (обязательны в дистрибутиве;
+    # показываются на экране «Лицензии» — см. more_page.dart + LicenseRegistry
+    # в main.dart).
     - assets/licenses/
     - assets/icons/launcher_icon.png
     - assets/fonts/Roboto-Regular.ttf

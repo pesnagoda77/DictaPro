@@ -46,13 +46,7 @@
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Микрофон используется для записи по нажатию кнопки.</string>
-	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Галерея нужна, чтобы добавить документ или фото.</string>
-	<key>NSCameraUsageDescription</key>
-	<string>Камера нужна, чтобы сделать снимок и добавить его к записи.</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Местоположение используется, чтобы отметить место записи.</string>
+	<string>Микрофон нужен для записи звука, которую вы запускаете вручную. Аудио остаётся на устройстве и не отправляется на серверы.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>

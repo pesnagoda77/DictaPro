@@ -1655,6 +1655,11 @@ class AppStrings {
       'ru': 'Рекламы нет, рекламный идентификатор не используется, аккаунт не нужен. Удаление записей и всех данных — средствами приложения или системы.', 'en': 'No ads, no advertising ID, no account needed. Recordings and all data can be deleted via the app or the system.', 'de': 'Keine Werbung, keine Werbe-ID, kein Konto nötig. Aufnahmen und alle Daten lassen sich über die App oder das System löschen.',
       'fr': 'Pas de publicité, pas d\'identifiant publicitaire, pas de compte. Les enregistrements et toutes les données se suppriment via l\'application ou le système.', 'es': 'Sin anuncios, sin identificador publicitario, sin cuenta. Las grabaciones y todos los datos se borran desde la aplicación o el sistema.', 'it': 'Niente pubblicità, nessun identificatore pubblicitario, nessun account. Registrazioni e dati si eliminano dall\'app o dal sistema.',
     },
+    'about_licenses_open': {
+      'ru': 'Открыть полные тексты лицензий', 'en': 'Open full license texts',
+      'de': 'Vollständige Lizenztexte öffnen', 'fr': 'Ouvrir les licences complètes',
+      'es': 'Abrir los textos completos de licencias', 'it': 'Apri i testi completi delle licenze',
+    },
     'about_disclaimer_title': {
       'ru': 'Важно', 'en': 'Important', 'de': 'Wichtig',
       'fr': 'Important', 'es': 'Importante', 'it': 'Importante',

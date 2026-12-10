@@ -303,9 +303,36 @@ class AboutPage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 10),
-            // Task 109: карточка «Лицензии» убрана из UI. Тексты лицензий
-            // (Apache-2.0/MIT/OFL) обязательны к распространению — они
-            // сохранены в assets/licenses/ внутри APK.
+            // Task 134: возвращаем системный экран лицензий (П2/Д.4).
+            // showLicensePage показывает pub-пакеты + нативные, зарегистрированные
+            // в LicenseRegistry (см. main.dart). Полные тексты — в assets/licenses.
+            DictaCard(
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () => showLicensePage(
+                  context: context,
+                  applicationName: 'DictaPro',
+                ),
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
+                  child: Row(
+                    children: [
+                      Icon(Icons.article_outlined,
+                          size: 20, color: Theme.of(context).colorScheme.primary),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          AppStrings.t('about_licenses_open', context),
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
+                      ),
+                      const Icon(Icons.chevron_right),
+                    ],
+                  ),
+                ),
+              ),
+            ),
             DictaCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

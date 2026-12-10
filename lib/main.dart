@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart'
+    show LicenseEntryWithLineBreaks, LicenseRegistry;
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -13,6 +16,27 @@ import 'services/local_notify.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Task 134: полные тексты лицензий нативных компонентов (onnxruntime,
+  // silero_vad, sherpa-onnx, GigaAM, Whisper, шрифты Onest/Roboto/JetBrains
+  // Mono) регистрируем в LicenseRegistry — системный showLicensePage
+  // показывает их вместе с лицензиями pub-пакетов. Тексты — в assets/licenses.
+  LicenseRegistry.addLicense(() async* {
+    const items = <List<String>>[
+      ['onnxruntime', 'assets/licenses/MIT-onnxruntime.txt'],
+      ['silero_vad', 'assets/licenses/MIT-silero-vad.txt'],
+      ['sherpa-onnx', 'assets/licenses/APACHE-2.0-sherpa-onnx.txt'],
+      ['GigaAM', 'assets/licenses/MIT-gigaam.txt'],
+      ['Whisper', 'assets/licenses/MIT-whisper.txt'],
+      ['Onest', 'Roboto', 'JetBrains Mono', 'assets/licenses/OFL-1.1-fonts.txt'],
+    ];
+    for (final it in items) {
+      final path = it.last;
+      final packages = it.sublist(0, it.length - 1);
+      final text = await rootBundle.loadString(path);
+      yield LicenseEntryWithLineBreaks(packages, text);
+    }
+  });
 
   // 31.10 (Славан): чёрный экран Сути = тихое исключение построения,
   // релиз его глотает. Пишем в диагностический журнал всё подряд.
