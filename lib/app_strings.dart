@@ -1660,6 +1660,17 @@ class AppStrings {
       'de': 'Vollständige Lizenztexte öffnen', 'fr': 'Ouvrir les licences complètes',
       'es': 'Abrir los textos completos de licencias', 'it': 'Apri i testi completi delle licenze',
     },
+    // Task 135: внешние ссылки на полный текст политики и условий
+    // (требование Play для RECORD_AUDIO). Тексты опубликованы 11.12
+    // на dictapro-site (политика 2.1 / оферта 1.2, коммит 1f0ceeb).
+    'about_policy_link': {
+      'ru': 'Политика конфиденциальности', 'en': 'Privacy policy', 'de': 'Datenschutzerklärung',
+      'fr': 'Politique de confidentialité', 'es': 'Política de privacidad', 'it': 'Informativa sulla privacy',
+    },
+    'about_terms_link': {
+      'ru': 'Условия использования', 'en': 'Terms of use', 'de': 'Nutzungsbedingungen',
+      'fr': "Conditions d'utilisation", 'es': 'Condiciones de uso', 'it': 'Termini di utilizzo',
+    },
     'about_disclaimer_title': {
       'ru': 'Важно', 'en': 'Important', 'de': 'Wichtig',
       'fr': 'Important', 'es': 'Importante', 'it': 'Importante',

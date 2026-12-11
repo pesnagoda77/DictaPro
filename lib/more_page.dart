@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'app_strings.dart';
 import 'theme/app_theme.dart';
@@ -118,6 +119,7 @@ class MorePage extends StatelessWidget {
       ),
     );
   }
+
 
   void _showDiag(BuildContext context) {
     showDialog<void>(
@@ -333,6 +335,29 @@ class AboutPage extends StatelessWidget {
                 ),
               ),
             ),
+            const SizedBox(height: 10),
+            // Task 135 (Play/RECORD_AUDIO): полные тексты политики и условий
+            // на сайте (dictapro-site, опубликованы 11.12). Внешние ссылки
+            // через url_launcher — в дополнение к текстам внутри приложения.
+            DictaCard(
+              child: Column(
+                children: [
+                  _linkRow(
+                    context,
+                    Icons.privacy_tip_outlined,
+                    AppStrings.t('about_policy_link', context),
+                    'https://pesnagoda77.github.io/dictapro-site/',
+                  ),
+                  const Divider(height: 1),
+                  _linkRow(
+                    context,
+                    Icons.description_outlined,
+                    AppStrings.t('about_terms_link', context),
+                    'https://pesnagoda77.github.io/dictapro-site/terms.html',
+                  ),
+                ],
+              ),
+            ),
             DictaCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -352,4 +377,36 @@ class AboutPage extends StatelessWidget {
       ),
     );
   }
+
+
+  Widget _linkRow(BuildContext context, IconData icon, String label, String url) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(12),
+      onTap: () => _openLink(context, url),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
+        child: Row(
+          children: [
+            Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(label, style: Theme.of(context).textTheme.titleSmall),
+            ),
+            const Icon(Icons.chevron_right),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openLink(BuildContext context, String url) async {
+    final uri = Uri.parse(url);
+    final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    if (!ok && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppStrings.t('store_unavailable', context))),
+      );
+    }
+  }
+
 }
