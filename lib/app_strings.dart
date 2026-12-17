@@ -53,7 +53,7 @@ class AppStrings {
     },
     // Task 054: монетизация — лимит исчерпан → paywall.
     // {n} — дневной лимит минут, {u} — уже использовано сегодня.
-    // Task 059: два вида итогов + ИИ-часы.
+    // Task 059: итоги (П2: только локальные, без ИИ-часов).
     'summary_local_btn': {
       'ru': 'Итоги локально', 'es': 'Resumen local', 'fr': 'Résumé local',
       'en': 'On-device summary',
@@ -471,14 +471,6 @@ class AppStrings {
       'es': 'quedan {h} h de transcripción',
       'it': 'restano {h} h di trascrizione',
     },
-    'marquee_left_ai': {
-      'ru': 'остаток ИИ-часов {h} ч',
-      'en': '{h} h of AI time left',
-      'de': 'noch {h} Std. KI-Zeit',
-      'fr': 'reste {h} h d\'heures IA',
-      'es': 'quedan {h} h de IA',
-      'it': 'restano {h} h di ore IA',
-    },
     'free_limit_banner': {
       'ru': 'Бесплатно: {n} минут расшифровки в день', 'es': 'Gratis: {n} minutos de transcripción al día', 'fr': 'Gratuit : {n} minutes de transcription par jour',
       'en': 'Free: {n} minutes of transcription per day',
@@ -519,14 +511,6 @@ class AppStrings {
       'en': 'What a subscription gives',
       'de': 'Was ein Abo bietet',
       'it': 'Cosa offre l\'abbonamento',
-    },
-    'howto_sub_body': {
-      'ru': 'Расшифровка без дневного лимита и ИИ-итоги записей. Тарифы от 24 часов расшифровки в месяц.',
-      'es': 'Transcripción sin límite diario y resúmenes con IA. Planes desde 24 horas de transcripción al mes.',
-      'fr': 'Transcription sans limite quotidienne et résumés IA. Formules à partir de 24 heures de transcription par mois.',
-      'en': 'Transcription with no daily limit and AI summaries. Plans from 24 hours of transcription per month.',
-      'de': 'Transkription ohne Tageslimit und KI-Zusammenfassungen. Tarife ab 24 Stunden Transkription pro Monat.',
-      'it': 'Trascrizione senza limite giornaliero e riepiloghi AI. Piani da 24 ore di trascrizione al mese.',
     },
     'howto_privacy_title': {
       'ru': 'Приватность', 'es': 'Privacidad', 'fr': 'Confidentialité',
@@ -1250,10 +1234,6 @@ class AppStrings {
       'ru': 'Проверяем покупки…', 'es': 'Verificando compras…', 'fr': 'Vérification des achats…', 'en': 'Checking purchases…',
       'de': 'Käufe werden geprüft…', 'it': 'Verifica degli acquisti…',
     },
-    'sub_restore_found_packs': {
-      'ru': 'Есть купленные пакеты часов', 'es': 'Hay paquetes de horas comprados', 'fr': 'Des packs d\'heures achetés trouvés', 'en': 'Purchased hour packs found',
-      'de': 'Gekaufte Stundenpakete gefunden', 'it': 'Trovati pacchetti di ore acquistati',
-    },
     'sub_restore_not_found': {
       'ru': 'Покупки не найдены. Если вы покупали на другом устройстве, войдите в тот же аккаунт магазина.', 'es': 'No se encontraron compras. Si compraste en otro dispositivo, inicia sesión con la misma cuenta de la tienda.', 'fr': 'Aucun achat trouvé. Si vous avez acheté sur un autre appareil, connectez-vous au même compte de la boutique.',
       'en': 'No purchases found. If you bought on another device, sign in with the same store account.',
@@ -1285,12 +1265,6 @@ class AppStrings {
       'ru': 'Удерживайте для диагностики', 'es': 'Mantén pulsado para diagnóstico', 'fr': 'Maintenez pour le diagnostic', 'en': 'Long-press for diagnostics',
       'de': 'Für Diagnose gedrückt halten', 'it': 'Tieni premuto per la diagnostica',
     },
-    'sub_settings_sub': {
-      'ru': 'Тарифы, ИИ-часы, пакеты', 'es': 'Planes, horas de IA, paquetes', 'fr': 'Formules, heures IA, packs',
-      'en': 'Plans, AI hours, packs',
-      'de': 'Tarife, KI-Stunden, Pakete',
-      'it': 'Piani, ore AI, pacchetti',
-    },
     'sub_title': {
       'ru': 'Подписка', 'es': 'Suscripción', 'fr': 'Abonnement', 'en': 'Subscription',
       'de': 'Abo', 'it': 'Abbonamento',
@@ -1305,15 +1279,7 @@ class AppStrings {
       'ru': 'Тариф: {t}', 'es': 'Plan: {t}', 'fr': 'Formule : {t}', 'en': 'Plan: {t}',
       'de': 'Tarif: {t}', 'it': 'Piano: {t}',
     },
-    'sub_status_balance': {
-      'ru': 'ИИ-часы: {h} ч', 'es': 'Horas de IA: {h} h', 'fr': 'Heures IA : {h} h', 'en': 'AI hours: {h} h',
-      'de': 'KI-Stunden: {h} h', 'it': 'Ore AI: {h} h',
-    },
     // 05.10 fix: подписка = всё включено (расшифровка без дневного лимита).
-    'sub_includes_note': {
-      'ru': 'Расшифровка по тарифу (от 24 ч/мес) + ИИ-часы для онлайн-итогов', 'es': 'Transcripción según el plan (desde 24 h/mes) + horas de IA para resúmenes online', 'fr': 'Transcription selon la formule (dès 24 h/mois) + heures IA pour les résumés en ligne', 'en': 'Transcription per plan (from 24 h/mo) + AI hours for online summaries',
-      'de': 'Transkription je Tarif (ab 24 Std./Monat) + KI-Stunden für Online-Zusammenfassungen', 'it': 'Trascrizione secondo il piano (da 24 h/mese) + ore AI per i riepiloghi online',
-    },
     'sub_status_next': {
       'ru': 'Списание и продление — в магазине приложений', 'es': 'El cobro y la renovación se gestionan en la tienda de aplicaciones', 'fr': 'Facturation et renouvellement dans la boutique d\'applications',
       'en': 'Billing and renewal are handled by the app store',
@@ -1358,7 +1324,7 @@ class AppStrings {
       'ru': 'кто работает голосом каждый день', 'es': 'para quien trabaja con la voz a diario', 'fr': 'pour ceux qui travaillent à la voix au quotidien',
       'en': 'for those who work by voice every day', 'de': 'für alle, die täglich mit Stimme arbeiten', 'it': 'per chi lavora con la voce ogni giorno',
     },
-    // 06.10: карточка тарифа = [суть] + [часы расшифровки] + [бонус ИИ-часы]
+    // 06.10: карточка тарифа = [суть] + [часы расшифровки] (П2: без бонуса ИИ-часов)
     'sub_transcr_included': {
       'ru': 'Расшифровка: {h} ч в месяц', 'es': 'Transcripción: {h} h al mes', 'fr': 'Transcription : {h} h par mois',
       'en': 'Transcription: {h} h per month', 'de': 'Transkription: {h} Std./Monat', 'it': 'Trascrizione: {h} h al mese',
@@ -1366,10 +1332,6 @@ class AppStrings {
     'sub_transcr_unlimited': {
       'ru': 'Расшифровка: без ограничений', 'es': 'Transcripción: sin límites', 'fr': 'Transcription : illimitée',
       'en': 'Transcription: unlimited', 'de': 'Transkription: unbegrenzt', 'it': 'Trascrizione: illimitata',
-    },
-    'sub_ai_bonus': {
-      'ru': '+ {h} ИИ-часов в подарок каждый месяц', 'es': '+ {h} horas de IA de regalo cada mes', 'fr': '+ {h} heures IA offertes chaque mois',
-      'en': '+ {h} AI hours per month as a bonus', 'de': '+ {h} KI-Stunden monatlich als Bonus', 'it': '+ {h} ore AI in regalo ogni mese',
     },
     'limit_reached_tier': {
       'ru': 'Месячный лимит расшифровки по вашему тарифу исчерпан.\n\nПерейдите на старший тариф или дождитесь следующего месяца — лимит обновится.',
@@ -1395,19 +1357,11 @@ class AppStrings {
       'de': 'Käufe werden nach Veröffentlichung der App im Store verfügbar. Tarife sind bereits sichtbar — Preise werden automatisch geladen.',
       'it': 'Gli acquisti saranno disponibili dopo la pubblicazione dell\'app sullo store. I piani sono già visibili — i prezzi verranno caricati automaticamente.',
     },
-    'sub_packs_title': {
-      'ru': 'Пакеты ИИ-часов', 'es': 'Paquetes de horas de IA', 'fr': 'Packs d\'heures IA', 'en': 'AI hour packs',
-      'de': 'KI-Stundenpakete', 'it': 'Pacchetti di ore AI',
-    },
     'sub_packs_note': {
       'ru': 'Не сгорают. Тратятся после включённых часов подписки.', 'es': 'No caducan. Se consumen después de las horas incluidas en la suscripción.', 'fr': 'N\'expirent jamais. Débités après les heures incluses dans l\'abonnement.',
       'en': 'Never expire. Spent after the subscription\'s included hours.',
       'de': 'Verfallen nicht. Werden nach den Abo-Stunden verbraucht.',
       'it': 'Non scadono. Utilizzate dopo le ore incluse nell\'abbonamento.',
-    },
-    'sub_pack_hours': {
-      'ru': '{n} ИИ-часов', 'es': '{n} horas de IA', 'fr': '{n} heures IA', 'en': '{n} AI hours',
-      'de': '{n} KI-Stunden', 'it': '{n} ore AI',
     },
     'sub_buy': {
       'ru': 'Приобрести', 'es': 'Comprar', 'fr': 'Acheter', 'en': 'Buy',
@@ -1823,10 +1777,6 @@ class AppStrings {
       'ru': 'выгоднее до 25%', 'en': 'up to 25% off', 'de': 'bis zu 25 % günstiger',
       'fr': 'jusqu\'à 25 % d\'économie', 'es': 'hasta un 25 % de descuento', 'it': 'fino al 25% in meno',
     },
-    'sub_hours_per_month': {
-      'ru': 'ИИ-часы: {h} ч в месяц', 'en': 'AI hours: {h} h per month', 'de': 'KI-Stunden: {h} h pro Monat',
-      'fr': 'Heures IA : {h} h par mois', 'es': 'Horas de IA: {h} h al mes', 'it': 'Ore AI: {h} h al mese',
-    },
     'sub_best_price_year': {
       'ru': 'ЛУЧШАЯ ЦЕНА ЗА ГОД', 'en': 'BEST PRICE PER YEAR', 'de': 'BESTPREIS PRO JAHR',
       'fr': 'MEILLEUR PRIX DE L\'ANNÉE', 'es': 'MEJOR PRECIO DEL AÑO', 'it': 'MIGLIOR PREZZO DELL\'ANNO',
@@ -2106,10 +2056,6 @@ class AppStrings {
     'stt_bad_wav': {
       'ru': 'Не удалось прочитать WAV-заголовок', 'en': 'Could not read the WAV header', 'de': 'WAV-Header konnte nicht gelesen werden',
       'fr': 'Impossible de lire l\'en-tête WAV', 'es': 'No se pudo leer el encabezado WAV', 'it': 'Impossibile leggere l\'intestazione WAV',
-    },
-    'ai_hours_left': {
-      'ru': 'ИИ-часы: осталось {h} ч', 'en': 'AI hours left: {h} h', 'de': 'KI-Stunden übrig: {h} h',
-      'fr': 'Heures IA restantes : {h} h', 'es': 'Horas de IA restantes: {h} h', 'it': 'Ore AI rimaste: {h} h',
     },
     'ai_hours_breakdown': {
       'ru': ' (по подписке {a}, пакеты {p})', 'en': ' ({a} plan, {p} packs)', 'de': ' (Abo {a}, Pakete {p})',

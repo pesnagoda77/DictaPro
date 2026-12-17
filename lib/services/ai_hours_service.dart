@@ -1,4 +1,4 @@
-﻿// Task 115: НАКОПИТЕЛЬНЫЙ месячный бонус + цикл от дня активации.
+// Task 115: НАКОПИТЕЛЬНЫЙ месячный бонус + цикл от дня активации.
 //
 // Бонусные ИИ-часы тарифа (Дневник 10 / Ассистент 20 / Безлимит 40) сгорают
 // в конце месячного цикла, но ПРИ АПГРЕЙДЕ суммируются с остатком:
@@ -199,18 +199,6 @@ class AiHoursService {
     final newVal = (cur - revokeMin).clamp(0.0, double.infinity);
     await p.setDouble(_kPackMinutes, newVal);
     debugPrint('[ai-hours] возврат пакета: списано $hours ч, остаток ${newVal / 60} ч');
-  }
-
-  /// Строка для UI: «осталось 12.5 ч (вкл. 10 + пакеты 2.5)».
-  Future<String> balanceLabel() async {
-    final incl = await includedTotal();
-    final used = await includedUsedThisMonth();
-    final pack = await packMinutesLeft();
-    final inclLeft = (incl - used).clamp(0.0, double.infinity);
-    final buf = StringBuffer();
-    buf.write(AppStrings.tfGlobal('ai_hours_left', {'h': (inclLeft + pack / 60).toStringAsFixed(1)}));
-    buf.write(AppStrings.tfGlobal('ai_hours_breakdown', {'a': inclLeft.toStringAsFixed(1), 'p': (pack / 60).toStringAsFixed(1)}));
-    return buf.toString();
   }
 
   static double _chargeOf(int audioMs) {
