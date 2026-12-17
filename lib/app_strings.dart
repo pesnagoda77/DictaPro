@@ -1,4 +1,4 @@
-﻿// Локализованные строки DictaPro (tasks 052, 053).
+// Локализованные строки DictaPro (tasks 052, 053).
 // Полноценной i18n-инфраструктуры в проекте нет — UI исторически русский.
 // Здесь компактный словарь для строк, которые ТЗ требует на 4 языках
 // (ru/en/de/it). Язык берём из системной локали, дефолт — русский.
@@ -89,17 +89,17 @@ class AppStrings {
     },
     'limit_reached_body': {
       'ru': 'Приложение бесплатное. Каждый день Вы можете бесплатно расшифровывать одно или несколько аудио общей длительностью до {n} минут. Возможно, сейчас Ваша попытка расшифровать аудио превышает дневной лимит бесплатной расшифровки.\n\n'
-          'Подписка снимает дневной лимит: расшифровка на устройстве без ограничений и ИИ-итоги записей.',
+          'Подписка снимает дневной лимит: расшифровка на устройстве без ограничений.',
       'en': 'The app is free. Every day you can transcribe one or several audio files with a total length of up to {n} minutes for free. This attempt may exceed the daily free transcription limit.\n\n'
-          'A subscription removes the daily limit: unlimited on-device transcription and AI summaries.',
+          'A subscription removes the daily limit: unlimited on-device transcription.',
       'de': 'Die App ist kostenlos. Jeden Tag können Sie ein oder mehrere Audios mit einer Gesamtdauer von bis zu {n} Minuten kostenlos transkribieren. Dieser Versuch überschreitet möglicherweise das kostenlose Tageslimit.\n\n'
-          'Ein Abo hebt das Tageslimit auf: unbegrenzte Transkription auf dem Gerät und KI-Zusammenfassungen.',
+          'Ein Abo hebt das Tageslimit auf: unbegrenzte Transkription auf dem Gerät.',
       'es': 'La aplicación es gratuita. Cada día puede transcribir gratis uno o varios audios con una duración total de hasta {n} minutos. Este intento puede superar el límite diario gratuito.\n\n'
-          'La suscripción elimina el límite diario: transcripción ilimitada en el dispositivo y resúmenes con IA.',
+          'La suscripción elimina el límite diario: transcripción ilimitada en el dispositivo.',
       'fr': "L'application est gratuite. Chaque jour, vous pouvez transcrire gratuitement un ou plusieurs audios d'une durée totale allant jusqu'à {n} minutes. Cette tentative dépasse peut-être le quota quotidien gratuit.\n\n"
-          "L'abonnement supprime la limite quotidienne : transcription illimitée sur l'appareil et résumés IA.",
+          "L'abonnement supprime la limite quotidienne : transcription illimitée sur l'appareil.",
       'it': 'L\'app è gratuita. Ogni giorno puoi trascrivere gratuitamente uno o più audio della durata totale fino a {n} minuti. Questo tentativo potrebbe superare il limite giornaliero gratuito.\n\n'
-          'L\'abbonamento rimuove il limite giornaliero: trascrizione illimitata sul dispositivo e riassunti IA.',
+          'L\'abbonamento rimuove il limite giornaliero: trascrizione illimitata sul dispositivo.',
     },
     // Task 113: что остаётся бесплатным (5–6 пунктов, списком на экране лимита).
     'limit_free_list_title': {
@@ -294,8 +294,8 @@ class AppStrings {
       'fr': 'Résumés locaux : rapides, hors ligne, gratuits.', 'es': 'Resúmenes locales: rápidos, sin red, gratis.', 'it': 'Riepiloghi locali: veloci, offline, gratuiti.',
     },
     'hs_sum_2': {
-      'ru': 'ИИ-итоги: точнее, расходуют ИИ-часы, отправка на внешний сервер.', 'en': 'AI summaries: better, use AI hours, sent to an external server.', 'de': 'KI-Zusammenfassungen: besser, verbrauchen KI-Stunden, Übertragung an einen externen Server.',
-      'fr': 'Résumés IA : meilleurs, consomment des heures IA, envoi vers un serveur externe.', 'es': 'Resúmenes IA: mejores, gastan horas IA, se envían a un servidor externo.', 'it': 'Riepiloghi IA: migliori, consumano ore IA, invio a un server esterno.',
+      'ru': 'Итоги формируются на устройстве — без интернета и без списаний.', 'en': 'Summaries are generated on your device — no internet, no charges.', 'de': 'Zusammenfassungen entstehen auf dem Gerät — ohne Internet, ohne Kosten.',
+      'fr': "Les résumés sont générés sur l'appareil — sans internet ni frais.", 'es': 'Los resúmenes se generan en el dispositivo, sin internet ni cargos.', 'it': 'I riepiloghi vengono generati sul dispositivo, senza internet né costi.',
     },
     'hs_sum_3': {
       'ru': 'Повторное открытие итога бесплатно (кэш).', 'en': 'Reopening a ready summary is free (cache).', 'de': 'Erneutes Öffnen ist kostenlos (Cache).',
@@ -346,16 +346,16 @@ class AppStrings {
       'fr': 'Gratuit : 30 minutes de transcription par jour.', 'es': 'Gratis: 30 minutos de transcripción al día.', 'it': 'Gratis: 30 minuti di trascrizione al giorno.',
     },
     'hs_tar_2': {
-      'ru': 'Дневник: 24 ч/мес + 10 ИИ-часов.', 'en': 'Diary: 24 h/month + 10 AI hours.', 'de': 'Tagebuch: 24 Std./Monat + 10 KI-Stunden.',
-      'fr': 'Journal : 24 h/mois + 10 heures IA.', 'es': 'Diario: 24 h/mes + 10 horas IA.', 'it': 'Diario: 24 h/mese + 10 ore IA.',
+      'ru': 'Дневник: 24 часа расшифровки в месяц.', 'en': 'Diary: 24 hours of transcription per month.', 'de': 'Tagebuch: 24 Stunden Transkription pro Monat.',
+      'fr': 'Journal : 24 heures de transcription par mois.', 'es': 'Diario: 24 horas de transcripción al mes.', 'it': 'Diario: 24 ore di trascrizione al mese.',
     },
     'hs_tar_3': {
-      'ru': 'Ассистент: 120 ч/мес + 20 ИИ-часов.', 'en': 'Assistant: 120 h/month + 20 AI hours.', 'de': 'Assistent: 120 Std./Monat + 20 KI-Stunden.',
-      'fr': 'Assistant : 120 h/mois + 20 heures IA.', 'es': 'Asistente: 120 h/mes + 20 horas IA.', 'it': 'Assistente: 120 h/mese + 20 ore IA.',
+      'ru': 'Ассистент: 120 часов расшифровки в месяц.', 'en': 'Assistant: 120 hours of transcription per month.', 'de': 'Assistent: 120 Stunden Transkription pro Monat.',
+      'fr': 'Assistant : 120 heures de transcription par mois.', 'es': 'Asistente: 120 horas de transcripción al mes.', 'it': 'Assistente: 120 ore di trascrizione al mese.',
     },
     'hs_tar_4': {
-      'ru': 'Безлимит: без ограничений + 40 ИИ-часов.', 'en': 'Unlimited: no limits + 40 AI hours.', 'de': 'Unbegrenzt: ohne Limits + 40 KI-Stunden.',
-      'fr': 'Illimité : sans limites + 40 heures IA.', 'es': 'Ilimitado: sin límites + 40 horas IA.', 'it': 'Illimitato: senza limiti + 40 ore IA.',
+      'ru': 'Безлимит: расшифровка без ограничений.', 'en': 'Unlimited: transcription without limits.', 'de': 'Unbegrenzt: Transkription ohne Limits.',
+      'fr': 'Illimité : transcription sans limites.', 'es': 'Ilimitado: transcripción sin límites.', 'it': 'Illimitato: trascrizione senza limiti.',
     },
     'hs_tar_5': {
       'ru': 'Месяц считается от дня активации, не с 1-го числа.', 'en': 'The month starts on your activation day, not on the 1st.', 'de': 'Der Monat zählt ab Aktivierungstag, nicht ab dem 1.',
@@ -1261,8 +1261,8 @@ class AppStrings {
       'it': 'Nessun acquisto trovato. Se hai acquistato su un altro dispositivo, accedi con lo stesso account dello store.',
     },
     'sub_row_title': {
-      'ru': 'Подписка и ИИ-часы', 'es': 'Suscripción y horas de IA', 'fr': 'Abonnement et heures IA', 'en': 'Subscription & AI hours',
-      'de': 'Abo & KI-Stunden', 'it': 'Abbonamento e ore AI',
+      'ru': 'Подписка', 'es': 'Suscripción', 'fr': 'Abonnement', 'en': 'Subscription',
+      'de': 'Abo', 'it': 'Abbonamento',
     },
     // Task 083: скрытая диагностика и упрощённые настройки.
     'diag_title': {
@@ -1481,10 +1481,10 @@ class AppStrings {
       'de': 'ZAHLEN & DATEN', 'it': 'NUMERI E DATE',
     },
     'summary_note': {
-      'ru': 'Онлайн-итоги считаются на сервере за ИИ-часы и кэшируются: повторный показ — бесплатно. Локальные итоги работают без интернета.', 'es': 'Los resúmenes online se calculan en el servidor a cambio de horas de IA y se guardan en caché: volver a verlos es gratis. Los resúmenes locales funcionan sin internet.', 'fr': 'Les résumés en ligne sont calculés sur le serveur et décomptés en heures IA, puis mis en cache : les revoir est gratuit. Les résumés locaux fonctionnent sans internet.',
-      'en': 'Online summaries run on the server against AI hours and are cached: showing them again is free. On-device summaries work without internet.',
-      'de': 'Online-Zusammenfassungen laufen auf dem Server für KI-Stunden und werden gecacht: erneutes Anzeigen ist kostenlos. Lokale Zusammenfassungen funktionieren ohne Internet.',
-      'it': 'I riepiloghi online vengono elaborati sul server in cambio di ore AI e sono memorizzati in cache: rivederli è gratuito. I riepiloghi locali funzionano senza internet.',
+      'ru': 'Итоги считаются на устройстве: без интернета и без списаний; результат сохраняется вместе с записью.', 'es': 'Los resúmenes se calculan en el dispositivo: sin internet ni cargos; el resultado se guarda con la grabación.', 'fr': "Les résumés sont calculés sur l'appareil : sans internet ni frais ; le résultat est enregistré avec l'enregistrement.",
+      'en': 'Summaries are computed on your device: no internet, no charges; the result is stored with the recording.',
+      'de': 'Zusammenfassungen werden auf dem Gerät berechnet: ohne Internet und ohne Kosten; das Ergebnis wird mit der Aufnahme gespeichert.',
+      'it': 'I riepiloghi vengono calcolati sul dispositivo: senza internet né costi; il risultato viene salvato con la registrazione.',
     },
     'summary_full_text': {
       'ru': 'Полный текст', 'es': 'Texto completo', 'fr': 'Texte complet', 'en': 'Full text',
@@ -1612,8 +1612,8 @@ class AppStrings {
       'fr': 'Le texte peut être modifié, divisé par locuteurs, recherché par mots et copié.', 'es': 'El texto se puede editar, dividir por hablantes, buscar por palabras y copiar.', 'it': 'Il testo si può modificare, dividere per parlanti, cercare per parole e copiare.',
     },
     'help_summary_sub': {
-      'ru': 'Локально — быстро и без сети. Онлайн — точнее, расходует ИИ-часы и повторно показывается бесплатно из кэша.', 'en': 'On-device — fast and offline. Online — more accurate, spends AI hours, and replays are free from cache.', 'de': 'Lokal — schnell und offline. Online — genauer, verbraucht KI-Stunden, erneute Anzeige gratis aus dem Cache.',
-      'fr': 'En local — rapide et hors ligne. En ligne — plus précis, consomme des heures IA, réaffichage gratuit depuis le cache.', 'es': 'Local — rápido y sin conexión. Online — más preciso, consume horas de IA y se muestra de nuevo gratis desde la caché.', 'it': 'In locale — veloce e offline. Online — più preciso, consuma ore AI e la riproduzione è gratis dalla cache.',
+      'ru': 'Быстро и без сети: итоги считаются на устройстве.', 'en': 'Fast and offline: summaries are computed on your device.', 'de': 'Schnell und offline: Zusammenfassungen werden auf dem Gerät berechnet.',
+      'fr': "Rapide et hors ligne : les résumés sont calculés sur l'appareil.", 'es': 'Rápido y sin conexión: los resúmenes se calculan en el dispositivo.', 'it': 'Veloce e offline: i riepiloghi vengono calcolati sul dispositivo.',
     },
     'help_export_title': {
       'ru': 'Экспорт и отправка', 'en': 'Export & share', 'de': 'Export & Senden',

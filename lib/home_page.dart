@@ -21,7 +21,6 @@ import 'services/audio_convert.dart';
 import 'services/glossary_service.dart';
 import 'services/keep_alive.dart';
 import 'services/purchase_service.dart';
-import 'services/ai_hours_service.dart';
 import 'services/transcription_hours_service.dart';
 import 'services/usage_limit_service.dart';
 import 'services/local_notify.dart';
@@ -1538,10 +1537,9 @@ class _HomePageState extends State<HomePage>
 
     final tier = PurchaseService.instance.tier.value;
     final unlocked = PurchaseService.instance.unlocked.value;
-    final hasPacks = await AiHoursService.instance.packMinutesLeft() > 0;
 
     String message;
-    if (tier != SubscriptionTier.none || unlocked || hasPacks) {
+    if (tier != SubscriptionTier.none || unlocked) {
       final parts = <String>[];
       if (tier != SubscriptionTier.none) {
         parts.add(AppStrings.tf('sub_status_tier', context, {
@@ -1554,7 +1552,6 @@ class _HomePageState extends State<HomePage>
         }));
       }
       if (unlocked) parts.add(AppStrings.t('sub_full_unlock_status', context));
-      if (hasPacks) parts.add(AppStrings.t('sub_restore_found_packs', context));
       message = parts.join('\n');
     } else {
       message = AppStrings.t('sub_restore_not_found', context);
@@ -3181,10 +3178,6 @@ class _LiveMarqueeState extends State<_LiveMarquee> {
       if (left.isFinite) {
         buf.write(', ' + AppStrings.tf('marquee_left_tr', ctx, {'h': dec(left)}));
       }
-    } catch (_) {}
-    try {
-      final ai = await AiHoursService.instance.balanceHours();
-      buf.write(', ' + AppStrings.tf('marquee_left_ai', ctx, {'h': dec(ai)}));
     } catch (_) {}
     final text = buf.toString();
     if (!mounted) return;

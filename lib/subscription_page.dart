@@ -3,7 +3,6 @@
 import 'package:flutter/material.dart';
 
 import 'app_strings.dart';
-import 'services/ai_hours_service.dart';
 import 'services/purchase_service.dart';
 import 'services/transcription_hours_service.dart';
 import 'services/usage_limit_service.dart';
@@ -23,7 +22,6 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
 
   bool _yearly = false;
   bool _busy = false;
-  double _balanceHours = 0;
   double _transcrBalance = 0;
   DateTime? _expiryDate;
 
@@ -66,12 +64,10 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
   }
 
   Future<void> _refreshBalance() async {
-    final b = await AiHoursService.instance.balanceHours();
     final tb = await TranscriptionHoursService.instance.balanceHours();
     final exp = await PurchaseService.instance.codeExpiryDate();
     if (mounted) {
       setState(() {
-        _balanceHours = b;
         _transcrBalance = tb;
         _expiryDate = exp;
       });
@@ -114,24 +110,6 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
     }
   }
 
-  Future<void> _buyPack(String packId) async {
-    if (_busy) return;
-    setState(() => _busy = true);
-    final ok = await _purchases.buyPack(packId);
-    if (!mounted) return;
-    setState(() => _busy = false);
-    if (ok) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppStrings.t('sub_purchased', context))),
-      );
-      await _refreshBalance();
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppStrings.t('store_unavailable', context))),
-      );
-    }
-  }
-
   // Task 083: restore с индикатором и результатом — не заглушка.
   Future<void> _restore() async {
     setState(() => _busy = true);
@@ -142,10 +120,9 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
 
     final tier = _purchases.tier.value;
     final unlocked = _purchases.unlocked.value;
-    final hasPacks = _balanceHours > 0;
 
     String message;
-    if (tier != SubscriptionTier.none || unlocked || hasPacks) {
+    if (tier != SubscriptionTier.none || unlocked) {
       final parts = <String>[];
       if (tier != SubscriptionTier.none) {
         parts.add(AppStrings.tf('sub_status_tier', context, {
@@ -153,7 +130,6 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
         }));
       }
       if (unlocked) parts.add(AppStrings.t('sub_full_unlock_status', context));
-      if (hasPacks) parts.add(AppStrings.t('sub_restore_found_packs', context));
       message = parts.join('\n');
     } else {
       message = AppStrings.t('sub_restore_not_found', context);
@@ -211,8 +187,6 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                     ],
                     const SizedBox(height: 10),
                     _packsTrSection(context),
-                    const SizedBox(height: 14),
-                    _packsSection(context),
                     const SizedBox(height: 14),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -328,16 +302,6 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
               style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: tk.ink));
         },
       ));
-      rows.add(const SizedBox(height: 4));
-      rows.add(FutureBuilder<String>(
-        future: AiHoursService.instance.balanceLabel(),
-        builder: (context, snap) {
-          final label = snap.data ?? '';
-          if (label.isEmpty) return const SizedBox.shrink();
-          return Text(label,
-              style: TextStyle(fontSize: 11.5, color: tk.ink3));
-        },
-      ));
     } else {
       // Task 110: шапка — тариф · дата окончания · часы расшифровки.
       final tierName = _tierName(context, tier);
@@ -359,12 +323,6 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
               style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: tk.ink));
         },
       ));
-      rows.add(const SizedBox(height: 4));
-      // ИИ-часы — вторичная строка.
-      rows.add(Text(
-          AppStrings.tf('sub_status_balance', context,
-              {'h': _balanceHours.toStringAsFixed(1)}),
-          style: TextStyle(fontSize: 11.5, color: tk.ink3)));
     }
     if (unlocked) {
       rows.add(const SizedBox(height: 6));
@@ -507,10 +465,6 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
                       {'h': '${PurchaseService.includedTranscriptionHours[t]}'}),
               style: TextStyle(
                   fontSize: 12.5, fontWeight: FontWeight.w700, color: tk.ink)),
-          const SizedBox(height: 3),
-          // Бонус — ИИ-часы для онлайн-итогов (одной строкой, без дубля)
-          Text(AppStrings.tf('sub_ai_bonus', context, {'h': '$hours'}),
-              style: TextStyle(fontSize: 11, color: tk.ink3)),
           const SizedBox(height: 10),
           // Task 110: кнопка смены тарифа/периода.
           // Если это текущий тариф — показываем кнопку смены периода.
@@ -581,57 +535,6 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
           ),
       ]),
     );
-  }
-
-  Widget _packsSection(BuildContext context) {
-    final tk = DictaTokens.of(context);
-    final entries = PurchaseService.packIds.entries.toList();
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      DictaSectionTitle(AppStrings.t('sub_packs_title', context)),
-      GridView.count(
-        crossAxisCount: 2,
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        mainAxisSpacing: 8,
-        crossAxisSpacing: 8,
-        childAspectRatio: 2.4,
-        children: [
-          for (final e in entries)
-            // Task 116 П.4: без заглушек «цена появится после запуска» —
-            // карточка пакета показывается только когда цена реально
-            // пришла из магазина.
-            if (_purchases.priceOf(e.key) != null)
-              InkWell(
-                borderRadius: BorderRadius.circular(12),
-                onTap: _busy ? null : () => _buyPack(e.key),
-                child: Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: tk.surface2,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: tk.line),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(AppStrings.tf('sub_hours_short', context, {'n': e.value.toStringAsFixed(0)}),
-                          style: const TextStyle(
-                              fontSize: 13, fontWeight: FontWeight.w700)),
-                      const SizedBox(height: 3),
-                      Text(
-                          _purchases.priceOf(e.key)!,
-                          style: tk.mono(12.5, FontWeight.w600, tk.mint)),
-                    ],
-                  ),
-                ),
-              ),
-        ],
-      ),
-      const SizedBox(height: 6),
-      Text(AppStrings.t('sub_packs_note', context),
-          style: TextStyle(fontSize: 11, color: tk.ink3, height: 1.5)),
-    ]);
   }
 
   /// Task 110: пакеты часов расшифровки — та же сетка 2×2.
