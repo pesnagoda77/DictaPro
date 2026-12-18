@@ -562,6 +562,26 @@ class AppStrings {
       'de': 'Aufnahme starten',
       'it': 'Inizia registrazione',
     },
+    // Претензия п.7 (ответ на претензию 19.12): предупреждение о законности
+    // записи разговора — один раз, перед самой первой записью пользователя.
+    'recording_legal_title': {
+      'ru': 'Перед первой записью', 'es': 'Antes de tu primera grabación', 'fr': 'Avant votre premier enregistrement',
+      'en': 'Before your first recording',
+      'de': 'Vor Ihrer ersten Aufnahme',
+      'it': 'Prima della prima registrazione',
+    },
+    'recording_legal_body': {
+      'ru': 'Проверьте, что запись разговора законна в вашей стране: в ряде стран требуется согласие всех участников. Ответственность за законность записи — на вас.', 'es': 'Asegúrese de que grabar una conversación sea legal en su país: en algunos países se requiere el consentimiento de todos los participantes. La responsabilidad sobre la legalidad de la grabación es suya.', 'fr': 'Vérifiez que l\'enregistrement d\'une conversation est légal dans votre pays : certains pays exigent le consentement de tous les participants. Vous êtes responsable de la légalité de l\'enregistrement.',
+      'en': 'Please make sure that recording a conversation is legal in your country: some countries require the consent of all participants. You are responsible for the legality of the recording.',
+      'de': 'Stellen Sie sicher, dass die Aufnahme eines Gesprächs in Ihrem Land legal ist: In einigen Ländern ist die Zustimmung aller Beteiligten erforderlich. Sie sind für die Rechtmäßigkeit der Aufnahme verantwortlich.',
+      'it': 'Verifichi che registrare una conversazione sia legale nel suo Paese: in alcuni Paesi è richiesto il consenso di tutti i partecipanti. La responsabilità della legalità della registrazione è sua.',
+    },
+    'recording_legal_ok': {
+      'ru': 'Понятно', 'es': 'Entendido', 'fr': 'Compris',
+      'en': 'Understood',
+      'de': 'Verstanden',
+      'it': 'Capito',
+    },
     'stop_recording': {
       'ru': 'Остановить запись', 'es': 'Detener grabación', 'fr': 'Arrêter l\'enregistrement',
       'en': 'Stop recording',

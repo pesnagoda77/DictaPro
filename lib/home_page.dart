@@ -1330,6 +1330,38 @@ class _HomePageState extends State<HomePage>
     }
   }
 
+  /// Претензия п.7 (ответ на претензию 19.12.2026): предупреждение о
+  /// законности записи разговора. Показывается один раз — перед самым
+  /// первым запуском записи; факт показа хранится в SharedPreferences.
+  /// Возвращает true, если можно начинать запись.
+  Future<bool> _showRecordingDisclaimerOnce() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool('recording_legal_disclaimer_v1') == true) return true;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(AppStrings.t('recording_legal_title', ctx)),
+        content: Text(AppStrings.t('recording_legal_body', ctx),
+            style: const TextStyle(fontSize: 14, height: 1.45)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(AppStrings.t('folder_clear_cancel', ctx)),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(AppStrings.t('recording_legal_ok', ctx)),
+          ),
+        ],
+      ),
+    );
+    if (ok == true) {
+      await prefs.setBool('recording_legal_disclaimer_v1', true);
+      return true;
+    }
+    return false;
+  }
+
   Future<void> _toggleRecord() async {
     if (_isRecording) {
       await AudioService().stopRecording();
@@ -1347,6 +1379,8 @@ class _HomePageState extends State<HomePage>
       // может записать ещё один кусок. Запуск — кнопкой «Расшифровать»
       // в карточке записи (_transcribeRecording), там же лимиты и подтверждения.
     } else {
+      // Претензия п.7: дисклеймер о законности записи — один раз, до старта.
+      if (!await _showRecordingDisclaimerOnce()) return;
       // 06.10: термины больше не спрашиваем на старте — они вводятся в карточке
       // текста записи («Термины этой записи» → «Заново»).
       await AudioService().startRecording();
