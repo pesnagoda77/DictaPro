@@ -1,7 +1,7 @@
 name: dictapro
 description: DictaPro - voice recorder with AI transcription
 publish_to: 'none'
-version: 2.0.0+158
+version: 2.0.0+159
 environment:
   sdk: '>=3.5.0 <4.0.0'
 
