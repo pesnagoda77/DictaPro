@@ -365,13 +365,9 @@ class AppStrings {
       'ru': 'Купленные пакеты часов не сгорают.', 'en': 'Purchased hour packs never expire.', 'de': 'Gekaufte Stundenpakete verfallen nie.',
       'fr': 'Les paquets d\'heures achetés ne périment pas.', 'es': 'Los paquetes de horas comprados no caducan.', 'it': 'I pacchetti ore acquistati non scadono.',
     },
-    'hs_tar_7': {
-      'ru': 'Код активации: экран подписки → «Ввести код».', 'en': 'Activation code: subscription screen → “Enter code”.', 'de': 'Aktivierungscode: Abo-Bildschirm → „Code eingeben“.',
-      'fr': 'Code d\'activation : écran abonnement → « Saisir le code ».', 'es': 'Código de activación: pantalla de suscripción → «Introducir código».', 'it': 'Codice di attivazione: schermo abbonamento → «Inserisci codice».',
-    },
     'hs_tar_8': {
-      'ru': 'Отмена подписки в Play — мгновенный возврат к бесплатным 30 минутам.', 'en': 'Cancelling the plan in Play returns you to 30 free minutes a day.', 'de': 'Kündigung im Play Store: zurück zu 30 kostenlosen Minuten pro Tag.',
-      'fr': 'Annulation dans Play : retour à 30 minutes gratuites par jour.', 'es': 'Cancelar en Play: vuelta a 30 minutos gratis al día.', 'it': 'Cancellando in Play: ritorno a 30 minuti gratuiti al giorno.',
+      'ru': 'После отмены подписки доступ сохраняется до конца оплаченного периода, затем — бесплатные 30 минут в день.', 'en': 'After cancelling, access stays until the end of the paid period, then 30 free minutes a day.', 'de': 'Nach der Kündigung bleibt der Zugang bis zum Ende des bezahlten Zeitraums, danach 30 kostenlose Minuten pro Tag.',
+      'fr': 'Après annulation, l’accès reste actif jusqu’à la fin de la période payée, puis 30 minutes gratuites par jour.', 'es': 'Tras cancelar, el acceso se mantiene hasta el final del periodo pagado; luego, 30 minutos gratis al día.', 'it': 'Dopo la disdetta l’accesso resta attivo fino alla fine del periodo pagato, poi 30 minuti gratuiti al giorno.',
     },
     'hs_set_t': {
       'ru': 'Настройки', 'en': 'Settings', 'de': 'Einstellungen',
@@ -1395,23 +1391,9 @@ class AppStrings {
       'ru': 'Восстановить покупку', 'es': 'Restaurar compra', 'fr': 'Restaurer l\'achat', 'en': 'Restore purchase',
       'de': 'Kauf wiederherstellen', 'it': 'Ripristina acquisto',
     },
-    'sub_promo': {
-      'ru': 'Ввести промокод', 'es': 'Introducir código promocional', 'fr': 'Saisir un code promo', 'en': 'Enter promo code',
-      'de': 'Promocode eingeben', 'it': 'Inserisci codice promo',
-    },
-    'sub_promo_title': {
-      'ru': 'Промокод', 'es': 'Código promocional', 'fr': 'Code promo', 'en': 'Promo code',
-      'de': 'Promocode', 'it': 'Codice promo',
-    },
-    'sub_promo_hint': {
-      'ru': 'Код из письма или поста', 'es': 'Código de un correo o una publicación', 'fr': 'Code reçu par e-mail ou dans une publication', 'en': 'Code from an email or post',
-      'de': 'Code aus E-Mail oder Beitrag', 'it': 'Codice da email o post',
-    },
-    'sub_promo_pending': {
-      'ru': 'Промокоды заработают после публикации приложения.', 'es': 'Los códigos promocionales funcionarán cuando la aplicación se publique.', 'fr': 'Les codes promo fonctionneront après la publication de l\'application.',
-      'en': 'Promo codes will work once the app is published.',
-      'de': 'Promocodes funktionieren nach Veröffentlichung der App.',
-      'it': 'I codici promo funzioneranno dopo la pubblicazione dell\'app.',
+    'about_dev_title': {
+      'ru': 'Разработчик', 'es': 'Desarrollador', 'fr': 'Éditeur', 'en': 'Developer',
+      'de': 'Entwickler', 'it': 'Sviluppatore',
     },
     'sub_purchased': {
       'ru': 'Готово! Покупка применена.', 'es': '¡Listo! Compra aplicada.', 'fr': 'Terminé ! Achat appliqué.', 'en': 'Done! Purchase applied.',
@@ -2076,10 +2058,6 @@ class AppStrings {
     'stt_bad_wav': {
       'ru': 'Не удалось прочитать WAV-заголовок', 'en': 'Could not read the WAV header', 'de': 'WAV-Header konnte nicht gelesen werden',
       'fr': 'Impossible de lire l\'en-tête WAV', 'es': 'No se pudo leer el encabezado WAV', 'it': 'Impossibile leggere l\'intestazione WAV',
-    },
-    'ai_hours_breakdown': {
-      'ru': ' (по подписке {a}, пакеты {p})', 'en': ' ({a} plan, {p} packs)', 'de': ' (Abo {a}, Pakete {p})',
-      'fr': ' ({a} abonnement, {p} packs)', 'es': ' ({a} plan, {p} packs)', 'it': ' ({a} abbonamento, {p} pack)',
     },
     'usage_used_of': {
       'ru': '{u} из {n}', 'en': '{u} of {n}', 'de': '{u} von {n}',

@@ -17,8 +17,8 @@
 // Task 083: жизненный цикл подписок — restore пересобирает набор, отменённые
 //           подписки снимаются, офлайн-грейс 7 дней, разовые покупки не трогаем.
 // Task 114: ЕДИНАЯ ЛОГИКА ТАРИФОВ И ЧАСОВ. Один источник правды — этот
-//           сервис. Код активации больше НЕ пишет tier/expiry сам —
-//           только через [activateCode]. ИИ-часы начисляются там же,
+//           сервис. Система кодов активации и кошелёк ИИ-часов удалены
+//           в П2 (претензия п.2); ранее сохранённые tier/expiry читаются.
 //           один раз на каждый код (дедуп по 'code:<rawCode>'). Накопление:
 //           новый срок = max(текущий конец, сейчас) + период кода —
 //           и для того же тарифа, и для другого (остаток не теряется).
@@ -51,7 +51,6 @@ import 'package:path_provider/path_provider.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'ai_hours_service.dart';
 import 'transcription_hours_service.dart';
 
 enum SubscriptionTier { none, diary, assistant, unlimited }
@@ -109,14 +108,7 @@ class PurchaseService {
   /// Task 114: период последнего активированного кода ('monthly'/'yearly').
   static const _kCodePeriod = 'code_activated_period_v1';
 static const _kPlayExpiry = 'play_subscription_expiry_v1'; // Task 110: expiryTimeMillis активной Play-подписки
-static const _kSubBonusApplied = 'sub_bonus_applied_v1'; // 20.10: токены, по которым бонус ИИ-часов уже начислен
-  /// Task 119: кулдаун ИИ-бонуса тарифа против схемы «купил-отменил-купил».
-  /// Ключ = '$_kAiBonusLastPrefix' + tier.name, значение — мс последнего
-  /// начисления. Месячные тиры: 20 дней, годовые: 320. Отмена подписки
-  /// кулдаун НЕ сбрасывает — это и есть защита.
-  static const _kAiBonusLastPrefix = 'ai_bonus_last_ms_';
-  static const int aiBonusCooldownDays = 20;
-  static const int aiBonusCooldownDaysYearly = 320;
+static const _kSubBonusApplied = 'sub_bonus_applied_v1'; // токены, по которым включённые часы тарифа уже начислены
   /// Task 119: однократная миграция-санитар заражённых балансов
   /// (дубли грантов до фикса по токену).
   static const _kBalancesSanitizedV2 = 'balances_sanitized_v2';
@@ -174,12 +166,6 @@ static const _kSubBonusApplied = 'sub_bonus_applied_v1'; // 20.10: токены,
 
   bool get storeAvailable => _storeAvailable;
   List<ProductDetails> get products => _products;
-
-  static const Map<SubscriptionTier, double> includedHours = {
-    SubscriptionTier.diary: 10,
-    SubscriptionTier.assistant: 20,
-    SubscriptionTier.unlimited: 40,
-  };
 
   /// Включённые часы РАСШИФРОВКИ в месяц по тарифам (логика холста V1):
   /// Дневник — 24 ч, Ассистент — 120 ч, Безлимит — без ограничений (null).
@@ -291,9 +277,8 @@ static const _kSubBonusApplied = 'sub_bonus_applied_v1'; // 20.10: токены,
   /// Фактический баланс больше — следы бага 2210 ч → клэмп + отчёт.
   /// Запускается после старта — уже заражённые устройства лечатся.
   Future<String> _runBalanceSanity() async {
-    final ai = await AiHoursService.instance.sanitizeBalance();
     final tr = await TranscriptionHoursService.instance.sanitizeBalance();
-    final report = [ai, tr].where((e) => e.isNotEmpty).join('\n');
+    final report = [tr].where((e) => e.isNotEmpty).join('\n');
     if (report.isNotEmpty) {
       debugPrint('[purchase] SANITY:\n$report');
     }
@@ -317,13 +302,8 @@ static const _kSubBonusApplied = 'sub_bonus_applied_v1'; // 20.10: токены,
               (await TranscriptionHoursService.instance.packMinutesLeft()) /
                   60.0),
     );
-    final (aiReport, aiHadBonus) = await AiHoursService.instance
-        .sanitizeV2((includedHours[t] ?? 0).toDouble());
-    if (t != SubscriptionTier.none && aiHadBonus) {
-      await _markAiBonusGranted(t);
-    }
     await p.setBool(_kBalancesSanitizedV2, true);
-    final report = [trReport, aiReport].where((e) => e.isNotEmpty).join('\n');
+    final report = [trReport].where((e) => e.isNotEmpty).join('\n');
     if (report.isNotEmpty) debugPrint('[purchase] SANITY V2:\n$report');
     return report;
   }
@@ -488,10 +468,8 @@ static const _kSubBonusApplied = 'sub_bonus_applied_v1'; // 20.10: токены,
   Future<void> _saveSnapshot(String productId) async {
     final p = await SharedPreferences.getInstance();
     final prefix = '$_kSnapshotPrefix$productId';
-    final aiPack = await AiHoursService.instance.packMinutesLeft();
     final trPack = await TranscriptionHoursService.instance.packMinutesLeft();
     final trUsed = await TranscriptionHoursService.instance.includedUsedThisMonth();
-    await p.setDouble('${prefix}_ai_pack', aiPack);
     await p.setDouble('${prefix}_tr_pack', trPack);
     await p.setDouble('${prefix}_tr_used', trUsed);
     debugPrint('[purchase] snapshot saved for $productId');
@@ -501,28 +479,24 @@ static const _kSubBonusApplied = 'sub_bonus_applied_v1'; // 20.10: токены,
   Future<void> _rollbackToSnapshot(String productId) async {
     final p = await SharedPreferences.getInstance();
     final prefix = '$_kSnapshotPrefix$productId';
-    final snapAiPack = p.getDouble('${prefix}_ai_pack');
     final snapTrPack = p.getDouble('${prefix}_tr_pack');
     final snapTrUsed = p.getDouble('${prefix}_tr_used');
-    if (snapAiPack == null || snapTrPack == null || snapTrUsed == null) return;
+    if (snapTrPack == null || snapTrUsed == null) return;
 
     // Текущие значения.
-    final curAiPack = await AiHoursService.instance.packMinutesLeft();
     final curTrPack = await TranscriptionHoursService.instance.packMinutesLeft();
     final curTrUsed = await TranscriptionHoursService.instance.includedUsedThisMonth();
 
     // Откат: snapshot минус то, что потратили ПОСЛЕ покупки.
     // Потраченное = max(0, current - snapshot) для пакетов,
     // для included used — берём snapshot (не откатываем расход).
-    final newAiPack = snapAiPack; // пакеты не восстанавливаем — только не перезачисляем
     final newTrPack = snapTrPack;
     final newTrUsed = snapTrUsed;
 
-    await p.setDouble('aihours_pack_minutes_v1', newAiPack);
     await p.setDouble('transcr_pack_minutes_v1', newTrPack);
     await p.setDouble('transcr_included_used_v1', newTrUsed);
     debugPrint('[purchase] rollback to snapshot for $productId: '
-        'ai_pack=$newAiPack, tr_pack=$newTrPack, tr_used=$newTrUsed');
+        'tr_pack=$newTrPack, tr_used=$newTrUsed');
   }
 
   Future<bool> _buy(String productId, {bool consumable = false}) async {
@@ -678,23 +652,6 @@ static const _kSubBonusApplied = 'sub_bonus_applied_v1'; // 20.10: токены,
   static String _shortTok(String t) =>
       t.length > 40 ? t.substring(t.length - 40) : t;
 
-  /// Task 119: кулдаун ИИ-бонуса тарифа (20 дней мес / 320 год).
-  Future<bool> _aiBonusCooldownOk(SubscriptionTier t,
-      {required bool yearly}) async {
-    final p = await SharedPreferences.getInstance();
-    final last = p.getInt('$_kAiBonusLastPrefix${t.name}') ?? 0;
-    final now = DateTime.now().millisecondsSinceEpoch;
-    final cd = (yearly ? aiBonusCooldownDaysYearly : aiBonusCooldownDays) *
-        24 * 60 * 60 * 1000;
-    return now - last >= cd;
-  }
-
-  Future<void> _markAiBonusGranted(SubscriptionTier t) async {
-    final p = await SharedPreferences.getInstance();
-    await p.setInt('$_kAiBonusLastPrefix${t.name}',
-        DateTime.now().millisecondsSinceEpoch);
-  }
-
   /// Task 079: приём только «своего» типа покупок. Продукты вне каталога
   /// (full_unlock / pack_* / sub_* и их *_year) не применяются — только
   /// acknowledge (completePurchase ниже), чтобы посторонняя/устаревшая
@@ -778,17 +735,6 @@ static const _kSubBonusApplied = 'sub_bonus_applied_v1'; // 20.10: токены,
           } else {
             await TranscriptionHoursService.instance.addIncludedHours(
                 includedTranscriptionHours[t]?.toDouble() ?? 0);
-          }
-          // ИИ-бонус — по кулдауну тарифа, отмена подписки его НЕ сбрасывает.
-          if (await _aiBonusCooldownOk(t, yearly: yearly)) {
-            final bonus = includedHours[t] ?? 0;
-            if (bonus > 0) {
-              await AiHoursService.instance.addMonthlyBonus(bonus.toDouble());
-              debugPrint('[purchase] бонус ИИ-часов +$bonus за $t');
-            }
-            await _markAiBonusGranted(t);
-          } else {
-            debugPrint('[purchase] ИИ-бонус $t в кулдауне — пропуск');
           }
           applied.add(tokKey);
           await pref.setStringList(_kSubBonusApplied, applied.toList());
@@ -1015,12 +961,13 @@ static const _kSubBonusApplied = 'sub_bonus_applied_v1'; // 20.10: токены,
       debugPrint('[purchase] пакет $productId уже зачислен ($token) — skip');
       return;
     }
-    await AiHoursService.instance.addPackHours(packIds[productId]!);
+    // П2 (претензия п.2): кошелька ИИ-часов нет — старые pack_* только
+    // дедуплицируем и доводим consume, ничего не начисляем.
     applied.add(token);
     await p.setStringList(_kAppliedPacks, applied.toList());
     await _consumeQuietly(purchase);
-    debugPrint('[purchase] пакет $productId зачислен: '
-        '+${packIds[productId]} ч (токен $token)');
+    debugPrint('[purchase] пакет $productId (снят с продажи) — consume без '
+        'начисления (токен $token)');
   }
 
   /// Task 110: зачислить пакет часов расшифровки ровно один раз на один платёж.
@@ -1130,78 +1077,6 @@ static const _kSubBonusApplied = 'sub_bonus_applied_v1'; // 20.10: токены,
     return null;
   }
 
-  /// Task 089/114: выдать тариф из кода активации. ЕДИНАЯ точка установки
-  /// tier+expiry+бонусных ИИ-часов из кода (см. шапку файла, task 114).
-  ///
-  /// Накопление срока: новый срок = max(текущий конец доступа, сейчас)
-  /// + период кода. Тот же тариф (месяц+месяц) и другой тариф (остаток
-  /// не теряется) дают одну формулу. Период берём из typeKey (30/365 дней);
-  /// [payloadExpiresAt] больше не используется как абсолютная дата доступа.
-  ///
-  /// Бонусные ИИ-часы тарифа (Дневник 10 / Ассистент 20 / Безлимит 40)
-  /// начисляются один раз на каждый активированный код (дедуп по
-  /// 'code:<rawCode>' в _kSubBonusApplied).
-  Future<void> activateCode({
-    required SubscriptionTier codeTier,
-    required String typeKey,
-    required String rawCode,
-    DateTime? payloadExpiresAt,
-  }) async {
-    final p = await SharedPreferences.getInstance();
-    final now = DateTime.now();
-    final isYearly = typeKey.endsWith('_YEAR');
-
-    final currentEnd = await codeExpiryDate();
-    final newExpiry = computeCodeExpiry(
-      now: now,
-      currentEnd: currentEnd,
-      yearly: isYearly,
-    );
-
-    // Сохраняем выданный кодом тариф (если сильнее уже сохранённого) —
-    // эффективный тариф всё равно пересчитает max с Play-подписками.
-    final storedName = p.getString(_kCodeTier);
-    final storedTier = SubscriptionTier.values.firstWhere(
-      (e) => e.name == storedName,
-      orElse: () => SubscriptionTier.none,
-    );
-    final tierToStore = _tierRank(codeTier) >= _tierRank(storedTier)
-        ? codeTier
-        : storedTier;
-
-    await p.setString(_kCodeTier, tierToStore.name);
-    await p.setInt(_kCodeExpiry, newExpiry.millisecondsSinceEpoch);
-    await p.setString(
-        _kCodePeriod, isYearly ? yearlyBasePlanId : monthlyBasePlanId);
-
-    // Бонусные ИИ-часы тарифа — один раз на код + кулдаун тира (task 119):
-    // схема «активировал-дал сгореть-активировал» не фармит бонус.
-    final bonus = includedHours[codeTier] ?? 0;
-    if (bonus > 0 && rawCode.isNotEmpty) {
-      final applied = (p.getStringList(_kSubBonusApplied) ?? []).toSet();
-      final key = 'code:$rawCode';
-      if (!applied.contains(key) &&
-          await _aiBonusCooldownOk(codeTier, yearly: isYearly)) {
-        // 22.10 (Славан): бонус тарифа СГОРАЕТ в конце месяца — месячная корзина.
-        await AiHoursService.instance.addMonthlyBonus(bonus);
-        applied.add(key);
-        await p.setStringList(_kSubBonusApplied, applied.toList());
-        await _markAiBonusGranted(codeTier);
-        debugPrint('[purchase] код $typeKey: бонус ИИ-часов +$bonus');
-      } else if (!applied.contains(key)) {
-        debugPrint('[purchase] код $typeKey: ИИ-бонус $codeTier в кулдауне — пропуск');
-      }
-    }
-
-    // Task 115: якорь месячного цикла (первый тариф) + накопление
-    // включённых часов расшифровки (24 + 120 = 144 при апгрейде).
-    await ensureBillingCycle();
-    await TranscriptionHoursService.instance
-        .addIncludedHours(includedTranscriptionHours[codeTier]?.toDouble() ?? 0);
-
-    await _applyEffectiveTier();
-  }
-
   /// Task 114: чистая формула накопления срока кода.
   /// base = max(currentEnd, now); срок = base + период.
   /// Покрыто юнит-тестом (test/code_expiry_test.dart).
@@ -1249,8 +1124,8 @@ static const _kSubBonusApplied = 'sub_bonus_applied_v1'; // 20.10: токены,
 
   /// Task 115: если наступил следующий месяц цикла — сдвигаем cycleStart
   /// (на случай пропуска нескольких месяцев — while). true — цикл обновлён;
-  /// кошельки (TranscriptionHoursService/AiHoursService) при true сбрасывают
-  /// used и выдают свежий пакет текущего тарифа (остаток сгорает).
+  /// TranscriptionHoursService при true сбрасывает used и выдаёт
+  /// свежий пакет текущего тарифа (остаток сгорает).
   Future<bool> rolloverBillingCycleIfNeeded() async {
     final p = await SharedPreferences.getInstance();
     final startMs = p.getInt(_kBillingCycleStartMs);

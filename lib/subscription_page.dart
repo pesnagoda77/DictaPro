@@ -403,7 +403,6 @@ class _SubscriptionPageState extends State<SubscriptionPage> {
         ? AppStrings.t('sub_year_hint', context)
         : AppStrings.t('sub_month_hint', context);
     final best = _yearly && t == SubscriptionTier.unlimited;
-    final hours = PurchaseService.includedHours[t] ?? 0;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 10),

@@ -37,7 +37,6 @@ class HowToUsePage extends StatelessWidget {
       'hs_tar_4',
       'hs_tar_5',
       'hs_tar_6',
-      'hs_tar_7',
       'hs_tar_8',
     ]),
     _Section('hs_set_t', Icons.tune_rounded,

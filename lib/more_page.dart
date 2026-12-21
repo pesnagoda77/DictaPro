@@ -305,6 +305,21 @@ class AboutPage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 10),
+            // Претензия п.9 (юр-ревью 21.12): реквизиты оператора — в «О программе».
+            DictaCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(AppStrings.t('about_dev_title', context),
+                      style: Theme.of(context).textTheme.titleMedium),
+                  const SizedBox(height: 4),
+                  Text(
+                      'ALBATECH GROUP, MCHJ · Узбекистан\nИНН 312849984 · softdep@albatech.uz',
+                      style: TextStyle(fontSize: 12.5, color: tk.ink2, height: 1.55)),
+                ],
+              ),
+            ),
+            const SizedBox(height: 10),
             // Task 134: возвращаем системный экран лицензий (П2/Д.4).
             // showLicensePage показывает pub-пакеты + нативные, зарегистрированные
             // в LicenseRegistry (см. main.dart). Полные тексты — в assets/licenses.

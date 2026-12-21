@@ -28,7 +28,8 @@ void main() async {
       ['sherpa-onnx', 'assets/licenses/APACHE-2.0-sherpa-onnx.txt'],
       ['GigaAM', 'assets/licenses/MIT-gigaam.txt'],
       ['Whisper', 'assets/licenses/MIT-whisper.txt'],
-      ['Onest', 'Roboto', 'JetBrains Mono', 'assets/licenses/OFL-1.1-fonts.txt'],
+      ['Onest', 'JetBrains Mono', 'assets/licenses/OFL-1.1-fonts.txt'],
+      ['Roboto', 'assets/licenses/APACHE-2.0-roboto.txt'],
     ];
     for (final it in items) {
       final path = it.last;
