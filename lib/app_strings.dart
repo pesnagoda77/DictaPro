@@ -1524,8 +1524,8 @@ class AppStrings {
       'fr': 'apparence · enregistrement · reconnaissance · arrière-plan · données', 'es': 'apariencia · grabación · reconocimiento · fondo · datos', 'it': 'aspetto · registrazione · riconoscimento · sfondo · dati',
     },
     'more_subscription_sub': {
-      'ru': 'тарифы, пакеты часов, промокод, восстановление', 'en': 'plans, hour packs, promo code, restore', 'de': 'Tarife, Stundenpakete, Promocode, Wiederherstellung',
-      'fr': 'formules, packs d\'heures, code promo, restauration', 'es': 'planes, paquetes de horas, código promo, restauración', 'it': 'piani, pacchetti ore, codice promo, ripristino',
+      'ru': 'тарифы, пакеты часов, восстановление', 'en': 'plans, hour packs, restore', 'de': 'Tarife, Stundenpakete, Wiederherstellung',
+      'fr': 'formules, packs d\'heures, restauration', 'es': 'planes, paquetes de horas, restauración', 'it': 'piani, pacchetti ore, ripristino',
     },
     'more_privacy_note': {
       'ru': 'Всё хранится на устройстве: записи, тексты и ключи не покидают телефон.', 'en': 'Everything stays on the device: recordings, texts and keys never leave your phone.', 'de': 'Alles bleibt auf dem Gerät: Aufnahmen, Texte und Schlüssel verlassen das Handy nie.',
